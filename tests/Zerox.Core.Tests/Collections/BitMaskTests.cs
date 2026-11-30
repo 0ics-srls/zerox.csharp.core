@@ -95,34 +95,90 @@ public sealed class BitMaskTests
     [InlineData(64)]
     [InlineData(65)]
     [InlineData(1000)]
-    public void ToBytes_ThenFromBytes_IsTheSameMask(int size)
+    public void Serialize_ThenDeserialize_IsTheSameMask(int size)
     {
         var mask = WithBits(size);
+        using var stream = new MemoryStream();
 
-        var restored = new BitMask(mask.ToBytes());
+        mask.Serialize(stream);
+        stream.Position = 0;
+        var restored = BitMask.Deserialize(stream);
 
         restored.Equals(mask).Should().BeTrue();
         restored.Size.Should().Be(size);
         restored.GetSetBits().Should().Equal(mask.GetSetBits());
     }
 
-    [Theory]
-    [MemberData(nameof(BytesItDidNotMake))]
-    public void FromBytes_BytesItDidNotMake_Throws(byte[] bytes)
-        => FluentActions.Invoking(() => new BitMask(bytes))
-            .Should().Throw<ArgumentException>();
+    [Fact]
+    public void Serialize_WritesItsSizeThenItsWordsLittleEndian()
+    {
+        var mask = Mask(65, 10, 64);
+        using var stream = new MemoryStream();
 
-    public static TheoryData<byte[]> BytesItDidNotMake()
+        mask.Serialize(stream);
+
+        stream.ToArray().Should().Equal(Bytes(65, 1UL << 10, 1UL));
+    }
+
+    [Fact]
+    public void Serialize_AfterOtherBytes_WritesWhereTheStreamStands()
+    {
+        var mask = Mask(100, 10);
+        using var stream = new MemoryStream();
+        stream.WriteByte(0xAB);
+
+        mask.Serialize(stream);
+
+        stream.ToArray().Should().Equal([0xAB, .. Bytes(100, 1UL << 10, 0)]);
+    }
+
+    [Fact]
+    public void Deserialize_BetweenOtherBytes_ReadsItsOwnBytesAndLeavesTheStreamAfterThem()
+    {
+        using var stream = new MemoryStream([0xAB, .. Bytes(100, 1UL << 10, 0), 0xCD]);
+        stream.Position = 1;
+
+        var restored = BitMask.Deserialize(stream);
+
+        restored.GetSetBits().Should().Equal(10);
+        stream.ReadByte().Should().Be(0xCD);
+    }
+
+    [Theory]
+    [MemberData(nameof(CutBytes))]
+    public void Deserialize_AStreamThatEndsBeforeTheMask_Throws(byte[] bytes)
+    {
+        using var stream = new MemoryStream(bytes);
+
+        FluentActions.Invoking(() => BitMask.Deserialize(stream)).Should().Throw<EndOfStreamException>();
+    }
+
+    public static TheoryData<byte[]> CutBytes()
     {
         var data = new TheoryData<byte[]>();
-        // Too short: not even the size itself fits.
+        // Not even the size itself fits.
         data.Add([0x64, 0x00]);
-        // Too short: the words are cut in the middle.
+        // The words are cut in the middle.
         data.Add(Bytes(100, 1UL << 10, 0)[..11]);
-        // A length that does not fit the size: one word more than a size of 100 holds.
-        data.Add(Bytes(100, 1UL << 10, 0, 0));
-        // A length that does not fit the size: one word less than a size of 100 needs.
+        // One word less than a size of 100 needs.
         data.Add(Bytes(100, 1UL << 10));
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(BytesNoMaskWrites))]
+    public void Deserialize_BytesNoMaskWrites_Throws(byte[] bytes)
+    {
+        using var stream = new MemoryStream(bytes);
+
+        FluentActions.Invoking(() => BitMask.Deserialize(stream)).Should().Throw<InvalidDataException>();
+    }
+
+    public static TheoryData<byte[]> BytesNoMaskWrites()
+    {
+        var data = new TheoryData<byte[]>();
+        // A negative size.
+        data.Add(Bytes(-1));
         // A bit set outside the size: a size of 65 holds only bit 0 of the second word.
         data.Add(Bytes(65, 1UL, 1UL << 1));
         return data;

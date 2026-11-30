@@ -1,5 +1,6 @@
 using System.Buffers.Binary;
 using System.Numerics;
+using System.Runtime.InteropServices;
 
 namespace Zerox.Core.Collections;
 
@@ -15,38 +16,56 @@ public sealed class BitMask : IEquatable<BitMask>
         _words = new ulong[(size + 63) / 64];
     }
 
-    // The mask as bytes: its size (4 bytes, little endian) then its words (8 bytes each, little endian).
-    public BitMask(ReadOnlySpan<byte> bytes)
+    private BitMask(int size, ulong[] words)
     {
-        if (bytes.Length < sizeof(int))
-            throw new ArgumentException($"A mask's bytes hold at least its size: {bytes.Length} bytes.", nameof(bytes));
-        var size = BinaryPrimitives.ReadInt32LittleEndian(bytes);
-        if (size < 0)
-            throw new ArgumentException($"A mask's size is not negative: {size}.", nameof(bytes));
-        var words = (int)(((long)size + 63) / 64);
-        if (bytes.Length != sizeof(int) + ((long)words * sizeof(ulong)))
-            throw new ArgumentException($"The length {bytes.Length} does not fit a size of {size} ({words} words).", nameof(bytes));
-        _words = new ulong[words];
-        for (var i = 0; i < words; i++)
-            _words[i] = BinaryPrimitives.ReadUInt64LittleEndian(bytes[(sizeof(int) + (i * sizeof(ulong)))..]);
-        if (words > 0)
-        {
-            var valid = size - ((words - 1) * 64);
-            var inside = valid == 64 ? ~0UL : (1UL << valid) - 1;
-            if ((_words[words - 1] & ~inside) != 0)
-                throw new ArgumentException($"A mask of {size} holds no bit past its size.", nameof(bytes));
-        }
         Size = size;
+        _words = words;
     }
 
-    // The bytes the constructor BitMask(ReadOnlySpan<byte>) reads back into the same mask.
-    public byte[] ToBytes()
+    // The mask written on the stream where it stands: its size (4 bytes, little endian), then its words as they are
+    // in memory (8 bytes each, little endian). Nothing is copied on a little-endian machine.
+    public void Serialize(Stream stream)
     {
-        var bytes = new byte[sizeof(int) + (_words.Length * sizeof(ulong))];
-        BinaryPrimitives.WriteInt32LittleEndian(bytes, Size);
-        for (var i = 0; i < _words.Length; i++)
-            BinaryPrimitives.WriteUInt64LittleEndian(bytes.AsSpan(sizeof(int) + (i * sizeof(ulong))), _words[i]);
-        return bytes;
+        ArgumentNullException.ThrowIfNull(stream);
+        Span<byte> size = stackalloc byte[sizeof(int)];
+        BinaryPrimitives.WriteInt32LittleEndian(size, Size);
+        stream.Write(size);
+        if (BitConverter.IsLittleEndian)
+        {
+            stream.Write(MemoryMarshal.AsBytes(_words.AsSpan()));
+            return;
+        }
+        Span<byte> word = stackalloc byte[sizeof(ulong)];
+        foreach (var value in _words)
+        {
+            BinaryPrimitives.WriteUInt64LittleEndian(word, value);
+            stream.Write(word);
+        }
+    }
+
+    // The mask Serialize wrote, read from the stream where it stands: exactly its bytes, the stream left after them.
+    // A stream that ends before, a negative size or a bit past the size is not a mask (InvalidDataException,
+    // EndOfStreamException).
+    public static BitMask Deserialize(Stream stream)
+    {
+        ArgumentNullException.ThrowIfNull(stream);
+        Span<byte> header = stackalloc byte[sizeof(int)];
+        stream.ReadExactly(header);
+        var size = BinaryPrimitives.ReadInt32LittleEndian(header);
+        if (size < 0)
+            throw new InvalidDataException($"A mask's size is not negative: {size}.");
+        var words = new ulong[(int)(((long)size + 63) / 64)];
+        stream.ReadExactly(MemoryMarshal.AsBytes(words.AsSpan()));
+        if (!BitConverter.IsLittleEndian)
+            BinaryPrimitives.ReverseEndianness(words, words);
+        if (words.Length > 0)
+        {
+            var valid = size - ((words.Length - 1) * 64);
+            var inside = valid == 64 ? ~0UL : (1UL << valid) - 1;
+            if ((words[^1] & ~inside) != 0)
+                throw new InvalidDataException($"A mask of {size} holds no bit past its size.");
+        }
+        return new BitMask(size, words);
     }
 
     // A mask of that size with the same bits (those past a smaller size dropped).

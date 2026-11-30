@@ -36,7 +36,7 @@ Paths are relative to `src/`.
 | A circular list walked one element per `Next()` | `CircularLinkedList<T>` | `Zerox.Core/Collections/CircularLinkedList.cs` |
 | Lower/upper bound, first/last binary search on a sorted span | `SortedSearch` | `Zerox.Core/Collections/SortedSearch.cs` |
 | A range of keys: from–to, since, last N, last time span | `Interval<T>`, `Interval` | `Zerox.Core/Collections/Interval.cs` |
-| A bit mask of any size with and/or, its bytes and its growth | `BitMask` | `Zerox.Core/Collections/BitMask.cs` |
+| A bit mask of any size with and/or, written on and read from a stream, and its growth | `BitMask` | `Zerox.Core/Collections/BitMask.cs` |
 | A comparer of key/value pairs by key | `KeyComparer.For` | `Zerox.Core/Collections/KeyComparer.cs` |
 
 ### Statistics (realtime series)
