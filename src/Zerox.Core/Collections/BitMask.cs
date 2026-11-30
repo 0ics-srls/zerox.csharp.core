@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Numerics;
 
 namespace Zerox.Core.Collections;
@@ -12,6 +13,50 @@ public sealed class BitMask : IEquatable<BitMask>
         ArgumentOutOfRangeException.ThrowIfNegative(size);
         Size = size;
         _words = new ulong[(size + 63) / 64];
+    }
+
+    // The mask as bytes: its size (4 bytes, little endian) then its words (8 bytes each, little endian).
+    public BitMask(ReadOnlySpan<byte> bytes)
+    {
+        if (bytes.Length < sizeof(int))
+            throw new ArgumentException($"A mask's bytes hold at least its size: {bytes.Length} bytes.", nameof(bytes));
+        var size = BinaryPrimitives.ReadInt32LittleEndian(bytes);
+        if (size < 0)
+            throw new ArgumentException($"A mask's size is not negative: {size}.", nameof(bytes));
+        var words = (int)(((long)size + 63) / 64);
+        if (bytes.Length != sizeof(int) + ((long)words * sizeof(ulong)))
+            throw new ArgumentException($"The length {bytes.Length} does not fit a size of {size} ({words} words).", nameof(bytes));
+        _words = new ulong[words];
+        for (var i = 0; i < words; i++)
+            _words[i] = BinaryPrimitives.ReadUInt64LittleEndian(bytes[(sizeof(int) + (i * sizeof(ulong)))..]);
+        if (words > 0)
+        {
+            var valid = size - ((words - 1) * 64);
+            var inside = valid == 64 ? ~0UL : (1UL << valid) - 1;
+            if ((_words[words - 1] & ~inside) != 0)
+                throw new ArgumentException($"A mask of {size} holds no bit past its size.", nameof(bytes));
+        }
+        Size = size;
+    }
+
+    // The bytes the constructor BitMask(ReadOnlySpan<byte>) reads back into the same mask.
+    public byte[] ToBytes()
+    {
+        var bytes = new byte[sizeof(int) + (_words.Length * sizeof(ulong))];
+        BinaryPrimitives.WriteInt32LittleEndian(bytes, Size);
+        for (var i = 0; i < _words.Length; i++)
+            BinaryPrimitives.WriteUInt64LittleEndian(bytes.AsSpan(sizeof(int) + (i * sizeof(ulong))), _words[i]);
+        return bytes;
+    }
+
+    // A mask of that size with the same bits (those past a smaller size dropped).
+    public BitMask Resized(int size)
+    {
+        var resized = new BitMask(size);
+        foreach (var bit in GetSetBits())
+            if (bit < size)
+                resized.Set(bit);
+        return resized;
     }
 
     public int Size { get; }
