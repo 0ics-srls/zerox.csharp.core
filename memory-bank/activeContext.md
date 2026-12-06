@@ -3,7 +3,7 @@
 # CURRENT TASK ONLY — overwrite, do not append
 
 [17-DETACHED-WORK]
-@state::BLOCKS DONE 3/3✓{run-202612061150}{FINAL REVIEW runs after this update;branch local,¬pushed}
+@state::DONE✓{run-202612061150 3/3 blocks,FINAL REVIEW✓:build 0/0,format✓,ast-grep✓,solution 883 = 855✓+28 skip,0 failed}{branch committed,¬pushed;close with /dev:j-close (final gate+PostgreSQL,merge,push)}
 @feature::17-detached-work (detached work hands its failure to a handler)
 @branch::feature/17-detached-work (from main e69b70b;local,¬pushed)
 @plan::tasks/17-detached-work/{notes,plan}.md{TDDAB#3}
