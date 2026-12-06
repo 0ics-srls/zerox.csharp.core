@@ -2,6 +2,11 @@
 
 # Active task progress only
 
+[17-detached-work]
+@plan::tasks/17-detached-work/plan.md{TDDAB#3}
+@execution::run-202612061150
+01-detached-work✓{Core:Concurrency/DetachedWork.cs — IDetachedWork.Start(work,what),IDetachedFailures.Failed(failure,what),DetachedWork(IDetachedFailures) public¬sealed (guards ArgumentNull work+ArgumentNullOrWhiteSpace what;ExecutionContext.SuppressFlow + ThreadPool.QueueUserWorkItem preferLocal:false → RunAsync:try await work() CA2007,catch OperationCanceledException = the work's end,catch Exception → failures.Failed(failure,what));tests:RecordedFailures (unbounded Channel<(Failure,What)>,IsEmpty,NextAsync),DetachedWorkTests 7 tests/10 cases (after an await + before its first await ×2 rows → same instance+words;ends well + ends by a cancellation → IsEmpty + probe = first recorded failure;next work runs after a failed one;job of the caller's queue accepted from a job of that queue;theory null work → ArgumentNullException,empty|blank words → ArgumentException);RED = CS0246 on IDetachedFailures/IDetachedWork/DetachedWork;OwnerQueue.StartDetached stays until block 03}{build 0/0,format✓,ast-grep✓,Zerox.Core.Tests 320/320,solution 878 = 850✓+28 skip (PostgreSQL only),0 failed}
+
 [16-values-on-load-options]
 @plan::tasks/16-values-on-load-options/plan.md{TDDAB#3}
 @execution::run-202611261451

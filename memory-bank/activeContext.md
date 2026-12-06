@@ -2,6 +2,18 @@
 
 # CURRENT TASK ONLY — overwrite, do not append
 
+[17-DETACHED-WORK]
+@state::IN-PROGRESS⚡{run-202612061150 1/3 blocks✓}
+@feature::17-detached-work (detached work hands its failure to a handler)
+@branch::feature/17-detached-work (from main e69b70b;local,¬pushed)
+@plan::tasks/17-detached-work/{notes,plan}.md{TDDAB#3}
+@why::©User 2026-12-06:OwnerQueue.StartDetached = async-void pool item → an exception escaping the work STOPS THE PROCESS;WorkingProcess+RemoteDataProvider start their loops with it;rule::an unexpected exception reaches the handler of its piece (records it,tells it),the application goes on
+!decisions::IDetachedWork.Start(Func<Task> work,string what)+IDetachedFailures.Failed(Exception failure,string what) in Zerox.Core.Concurrency;DetachedWork(IDetachedFailures) the one implementation,public¬sealed;an exception escaping the work (before|after its first await) → Failed once,the process goes on;OperationCanceledException escaping = the work's end,¬handed;WorkingProcess+RemoteDataProvider take IDetachedWork (first ctor param)+IDetachedFailures (second):a cycle that throws is handed,the next cycle runs at the next tick,¬counted in CyclesDone/LastCycle/MeanCycle;OwnerQueue.StartDetached removed,RunAsync's message names IDetachedWork.Start;CLAUDE.md rule+catalog rows 13–14+CHANGELOG Breaking
+[DECISIONS DURING EXECUTION-01]
+>test-01::"hands nothing" by IsEmpty right after the work's signal is ¬deterministic ← mutation check (OCE catch removed):red 1/30 (the test's continuation ran before the hand-over);now the work's own task is awaited → IsEmpty → a failing work started after that end must be the FIRST recorded failure (probe) → 60/60 red under both mutations (OCE catch removed;failure handed for every work)
+!test-01::null work in the guard theory = `null!` in the TEST only (pack rule no-null-forgiving:tests out of scope,"a guard test passes null into a non-nullable parameter");src has no `!`
+!found-01::DetachedWork does ¬guard a null IDetachedFailures (plan's reference has no guard and no test) → NullReferenceException inside the detached item at the first failure = the process stops;reported,¬fixed
+
 [16-VALUES-ON-LOAD-OPTIONS]
 @state::DONE✓{run-202611261451 3/3 blocks,FINAL REVIEW✓}{branch committed,¬pushed;close with /dev:j-close (final gate+PostgreSQL,merge,push)}
 @feature::16-values-on-load-options
