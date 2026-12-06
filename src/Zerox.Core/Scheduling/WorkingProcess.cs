@@ -3,10 +3,13 @@ using Zerox.Core.Concurrency;
 namespace Zerox.Core.Scheduling;
 
 // Runs an async cycle at once and then once per period (a cycle is awaited to its end before the next
-// wait); an exception escaping the cycle stops the process — except the cancellation the stop itself
-// asked for, which ends the loop.
+// wait). A cycle that throws is told to the failures with the process's name and is not counted: the next
+// cycle runs at the next tick. The cancellation the stop itself asked for ends the loop and is no failure.
+// The loop is work nobody awaits: it starts through the detached work, outside the caller's flow.
 public sealed class WorkingProcess : IAsyncDisposable
 {
+    private readonly IDetachedWork _detached;
+    private readonly IDetachedFailures _failures;
     private readonly Func<CancellationToken, Task> _cycle;
     private readonly TimeProvider _time;
     private readonly Lock _lock = new();
@@ -17,14 +20,18 @@ public sealed class WorkingProcess : IAsyncDisposable
     private long _lastTicks;
     private long _totalTicks;
 
-    public WorkingProcess(string name, Func<CancellationToken, Task> cycle, TimeSpan period, TimeProvider timeProvider)
+    public WorkingProcess(IDetachedWork detached, IDetachedFailures failures, string name, Func<CancellationToken, Task> cycle, TimeSpan period, TimeProvider timeProvider)
     {
+        ArgumentNullException.ThrowIfNull(detached);
+        ArgumentNullException.ThrowIfNull(failures);
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentNullException.ThrowIfNull(cycle);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(period, TimeSpan.Zero);
         ArgumentNullException.ThrowIfNull(timeProvider);
         Name = name;
         Period = period;
+        _detached = detached;
+        _failures = failures;
         _cycle = cycle;
         _time = timeProvider;
     }
@@ -70,7 +77,7 @@ public sealed class WorkingProcess : IAsyncDisposable
             _timer = timer;
             _stop = stop;
             _stopped = stopped.Task;
-            OwnerQueue.StartDetached(() => LoopAsync(timer, stopped, stop.Token));
+            _detached.Start(() => LoopAsync(timer, stopped, stop.Token), Name);
         }
     }
 
@@ -113,6 +120,11 @@ public sealed class WorkingProcess : IAsyncDisposable
                 catch (OperationCanceledException) when (stop.IsCancellationRequested)
                 {
                     break;   // the stop cancelled the cycle in flight: the end it asked for, not a failure
+                }
+                catch (Exception failure)   // a cycle's failure is told; the process's next cycle runs
+                {
+                    _failures.Failed(failure, Name);
+                    continue;   // not counted; `continue` in a do/while goes to the tick's wait
                 }
                 var elapsed = _time.GetElapsedTime(start);
                 Interlocked.Exchange(ref _lastTicks, elapsed.Ticks);

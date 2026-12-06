@@ -3,9 +3,15 @@ using Zerox.Core.Concurrency;
 
 namespace Zerox.Core.Statistics;
 
-// Periodically sends the new points of chosen series (or groups) through the Updates channel.
+// Periodically sends the new points of chosen series (or groups) through the Updates channel. A collect
+// that throws is told to the failures and the next tick collects. The crawl is work nobody awaits: it
+// starts through the detached work, outside the caller's flow.
 public sealed class RemoteDataProvider : IAsyncDisposable
 {
+    private const string CrawlWords = "The statistics' crawl";
+
+    private readonly IDetachedWork _detached;
+    private readonly IDetachedFailures _failures;
     private readonly SeriesAggregator _aggregator;
     private readonly TimeProvider _time;
     private readonly TimeSpan _period;
@@ -14,11 +20,15 @@ public sealed class RemoteDataProvider : IAsyncDisposable
     private PeriodicTimer? _timer;
     private Task _stopped = Task.CompletedTask;
 
-    public RemoteDataProvider(SeriesAggregator aggregator, TimeProvider timeProvider, TimeSpan period)
+    public RemoteDataProvider(IDetachedWork detached, IDetachedFailures failures, SeriesAggregator aggregator, TimeProvider timeProvider, TimeSpan period)
     {
+        ArgumentNullException.ThrowIfNull(detached);
+        ArgumentNullException.ThrowIfNull(failures);
         ArgumentNullException.ThrowIfNull(aggregator);
         ArgumentNullException.ThrowIfNull(timeProvider);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(period, TimeSpan.Zero);
+        _detached = detached;
+        _failures = failures;
         _aggregator = aggregator;
         _time = timeProvider;
         _period = period;
@@ -47,7 +57,7 @@ public sealed class RemoteDataProvider : IAsyncDisposable
             var stopped = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             _timer = timer;
             _stopped = stopped.Task;
-            OwnerQueue.StartDetached(() => CrawlAsync(timer, crawled, stopped));
+            _detached.Start(() => CrawlAsync(timer, crawled, stopped), CrawlWords);
         }
     }
 
@@ -79,7 +89,16 @@ public sealed class RemoteDataProvider : IAsyncDisposable
         {
             var sent = new Dictionary<string, long>(StringComparer.Ordinal);
             while (await timer.WaitForNextTickAsync().ConfigureAwait(false))
-                Collect(names, sent);
+            {
+                try
+                {
+                    Collect(names, sent);
+                }
+                catch (Exception failure)   // a collect's failure is told; the next tick collects
+                {
+                    _failures.Failed(failure, CrawlWords);
+                }
+            }
         }
         finally
         {

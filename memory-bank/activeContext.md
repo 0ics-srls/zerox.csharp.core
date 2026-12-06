@@ -3,7 +3,7 @@
 # CURRENT TASK ONLY — overwrite, do not append
 
 [17-DETACHED-WORK]
-@state::IN-PROGRESS⚡{run-202612061150 1/3 blocks✓}
+@state::IN-PROGRESS⚡{run-202612061150 2/3 blocks✓}
 @feature::17-detached-work (detached work hands its failure to a handler)
 @branch::feature/17-detached-work (from main e69b70b;local,¬pushed)
 @plan::tasks/17-detached-work/{notes,plan}.md{TDDAB#3}
@@ -13,6 +13,10 @@
 >test-01::"hands nothing" by IsEmpty right after the work's signal is ¬deterministic ← mutation check (OCE catch removed):red 1/30 (the test's continuation ran before the hand-over);now the work's own task is awaited → IsEmpty → a failing work started after that end must be the FIRST recorded failure (probe) → 60/60 red under both mutations (OCE catch removed;failure handed for every work)
 !test-01::null work in the guard theory = `null!` in the TEST only (pack rule no-null-forgiving:tests out of scope,"a guard test passes null into a non-nullable parameter");src has no `!`
 !found-01::DetachedWork does ¬guard a null IDetachedFailures (plan's reference has no guard and no test) → NullReferenceException inside the detached item at the first failure = the process stops;reported,¬fixed
+[DECISIONS DURING EXECUTION-02]
+>ctor-02::the two new constructors guard their two new parameters (ArgumentNull detached+failures) in the style of the guards already there (name,cycle,period,timeProvider | aggregator,timeProvider,period);no test covers them,as none covers the existing ones
+>test-02::WorkingProcessTests.NextCycleAsync had no deadline → returns Task<long> within Limit (5 s),existing call sites unchanged;RecordedFailures lives in Zerox.Core.Tests.Concurrency (using needed from Scheduling/Statistics tests)
+@verified-02::mutations each turned exactly its test red 5/5:cycle exception escapes the loop → RunTheNextCycleAtTheNextTick;failed cycle counted → NotCountTheCycle;stop's cancellation handed over → EndWithoutAFailure;collect escapes the crawl → HandTheFailureAndCollectAtTheNextTick
 
 [16-VALUES-ON-LOAD-OPTIONS]
 @state::DONE✓{run-202611261451 3/3 blocks,FINAL REVIEW✓}{branch committed,¬pushed;close with /dev:j-close (final gate+PostgreSQL,merge,push)}

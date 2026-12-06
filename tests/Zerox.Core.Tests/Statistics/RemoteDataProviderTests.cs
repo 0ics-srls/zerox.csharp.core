@@ -1,15 +1,19 @@
 using Microsoft.Extensions.Time.Testing;
+using Zerox.Core.Concurrency;
 using Zerox.Core.Identity;
 using Zerox.Core.Statistics;
+using Zerox.Core.Tests.Concurrency;
 
 namespace Zerox.Core.Tests.Statistics;
 
 public sealed class RemoteDataProviderTests
 {
     private static readonly TimeSpan Period = RemoteDataProvider.DefaultPeriod;
+    private static readonly TimeSpan Limit = TimeSpan.FromSeconds(5);
 
     private readonly FakeTimeProvider _clock = new();
     private readonly SeriesAggregator _aggregator = new();
+    private readonly RecordedFailures _failures = new();
 
     private DataSeries<long, int> Series(string name)
     {
@@ -18,7 +22,7 @@ public sealed class RemoteDataProviderTests
         return series;
     }
 
-    private RemoteDataProvider Provider() => new(_aggregator, _clock, Period);
+    private RemoteDataProvider Provider() => new(new DetachedWork(_failures), _failures, _aggregator, _clock, Period);
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
@@ -145,7 +149,25 @@ public sealed class RemoteDataProviderTests
 
     [Fact]
     public void Should_RejectThePeriod_WhenItIsNotPositive()
-        => FluentActions.Invoking(() => new RemoteDataProvider(_aggregator, _clock, TimeSpan.Zero)).Should().Throw<ArgumentOutOfRangeException>();
+        => FluentActions.Invoking(() => new RemoteDataProvider(new DetachedWork(_failures), _failures, _aggregator, _clock, TimeSpan.Zero)).Should().Throw<ArgumentOutOfRangeException>();
+
+    [Fact]
+    public async Task Should_HandTheFailureAndCollectAtTheNextTick_WhenACollectThrows()
+    {
+        _aggregator.Register(new ThrowingOnceSeries());
+        await using var provider = Provider();
+        provider.Start(["throwing"]);
+
+        _clock.Advance(Period);
+        var (failure, what) = await _failures.NextAsync(Token).AsTask().WaitAsync(Limit, Token);
+        _clock.Advance(Period);
+        var update = await provider.Updates.ReadAsync(Token).AsTask().WaitAsync(Limit, Token);
+
+        failure.Message.Should().Be("the update failed");
+        what.Should().Be("The statistics' crawl");
+        update.SeriesName.Should().Be("throwing");
+        Values(update).Should().Equal(1);
+    }
 
     [Fact]
     public async Task Should_CompleteTheUpdates_WhenDisposed()
@@ -157,5 +179,22 @@ public sealed class RemoteDataProviderTests
         await provider.DisposeAsync();
 
         provider.Updates.Completion.IsCompleted.Should().BeTrue();
+    }
+
+    // A series whose first update throws: the next one answers its only point.
+    private sealed class ThrowingOnceSeries : ISeries
+    {
+        private int _updates;
+
+        public string Name => "throwing";
+
+        public HierId Id { get; } = HierId.From("throwing");
+
+        public long Count => 1;
+
+        public SeriesUpdate UpdateSince(long count)
+            => Interlocked.Increment(ref _updates) == 1
+                ? throw new InvalidOperationException("the update failed")
+                : new SeriesUpdate(Name, Count, new[] { new KeyValuePair<long, int>(1, 1) });
     }
 }
