@@ -10,8 +10,8 @@ Paths are relative to `src/`.
 
 | Need | Type | File |
 |---|---|---|
-| Run jobs one at a time, each to its end, the caller gets its own job's result (owner's queue); `DisposeAsync` returns once the job in flight has ended | `OwnerQueue` (`RunAsync`, `StartDetached`, `DisposeAsync`) | `Zerox.Core/Concurrency/OwnerQueue.cs` |
-| Start work outside the caller's flow; an escaping exception stops the process | `OwnerQueue.StartDetached` | `Zerox.Core/Concurrency/OwnerQueue.cs` |
+| Run jobs one at a time, each to its end, the caller gets its own job's result (owner's queue); `DisposeAsync` returns once the job in flight has ended | `OwnerQueue` (`RunAsync`, `DisposeAsync`) | `Zerox.Core/Concurrency/OwnerQueue.cs` |
+| Start work outside the caller's flow; an escaping exception is handed to a handler, the process goes on | `IDetachedWork`, `DetachedWork`, `IDetachedFailures` | `Zerox.Core/Concurrency/DetachedWork.cs` |
 | An async lock with timeout, released by `using` (acquired only with await: `LockAsync`, `TryLockAsync`) | `CriticalSection`, `CriticalSectionLock` | `Zerox.Core/Concurrency/CriticalSection.cs` |
 | A boolean switched atomically (false→true once) | `AtomicBoolean` (`FalseToTrue`, `TrueToFalse`, `SetWhen`) | `Zerox.Core/Concurrency/AtomicBoolean.cs` |
 | A cancellation tree for the application, scopes with their own timeout | `Terminator`, `CancellationScope`, `CancellationState` | `Zerox.Core/Cancellation/` |
@@ -26,7 +26,7 @@ Paths are relative to `src/`.
 | A failing job reported without stopping the others | `JobScheduler.Errors` (channel of `JobError`) | `Zerox.Core/Scheduling/JobError.cs` |
 | A ring of jobs, one per call, itself a job | `JobQueue` | `Zerox.Core/Scheduling/JobQueue.cs` |
 | Your own job | `IJob`, `JobBase`, `JobKind`, `JobState` | `Zerox.Core/Scheduling/` |
-| A periodic loop on a `TimeProvider` running an async cycle (first cycle at once, each cycle awaited, stop awaited — a cycle the stop cancels ends the loop, cycle statistics) | `WorkingProcess` | `Zerox.Core/Scheduling/WorkingProcess.cs` |
+| A periodic loop on a `TimeProvider` running an async cycle (first cycle at once, each cycle awaited, stop awaited — a cycle the stop cancels ends the loop, a failed cycle is handed to the failures and the next one runs, cycle statistics) | `WorkingProcess` | `Zerox.Core/Scheduling/WorkingProcess.cs` |
 
 ### Collections and search
 
@@ -50,7 +50,7 @@ Paths are relative to `src/`.
 | Hardware counters that wrap (16/32 bit) widened to 64 bit | `CounterWidening` | `Zerox.Core/Statistics/CounterWidening.cs` |
 | One registry of every series, by name, by hierarchical id, by group | `SeriesAggregator`, `SeriesGroup` | `Zerox.Core/Statistics/` |
 | Series created and sampled from the `[Aggregable]` properties of a service | `AggregableSources`, `AggregableAttribute`, `IAggregableSource` | `Zerox.Core/Statistics/` |
-| New points of chosen series sent periodically through a channel | `RemoteDataProvider`, `SeriesUpdate` | `Zerox.Core/Statistics/RemoteDataProvider.cs` |
+| New points of chosen series sent periodically through a channel; a failed cycle is handed to the failures and the next one runs | `RemoteDataProvider`, `SeriesUpdate` | `Zerox.Core/Statistics/RemoteDataProvider.cs` |
 
 ### Objects, editing, validation
 

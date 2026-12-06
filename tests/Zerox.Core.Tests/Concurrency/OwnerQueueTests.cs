@@ -98,29 +98,13 @@ public sealed class OwnerQueueTests
     }
 
     [Fact]
-    public async Task Should_AcceptAJobFromDetachedWork_WhenStartedWithStartDetached()
+    public async Task Should_NameTheDetachedWork_WhenAJobAwaitsAJobOfItsOwnQueue()
     {
         using var queue = new OwnerQueue();
-        var steps = new ConcurrentQueue<string>();
-        var inner = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        await queue.RunAsync(_ =>
-        {
-            OwnerQueue.StartDetached(async () =>
-            {
-                await queue.RunAsync(_ =>
-                {
-                    steps.Enqueue("inner");
-                    return Task.CompletedTask;
-                });
-                inner.SetResult();
-            });
-            steps.Enqueue("outer");
-            return Task.CompletedTask;
-        }).WaitAsync(Limit, Ct);
-        await inner.Task.WaitAsync(Limit, Ct);
+        var outer = queue.RunAsync(async _ => await queue.RunAsync(_ => Task.FromResult(1)));
 
-        steps.Should().Equal("outer", "inner");
+        await FluentActions.Awaiting(() => outer.WaitAsync(Limit, Ct)).Should().ThrowAsync<InvalidOperationException>().WithMessage("*IDetachedWork.Start*");
     }
 
     [Fact]

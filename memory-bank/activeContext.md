@@ -3,7 +3,7 @@
 # CURRENT TASK ONLY — overwrite, do not append
 
 [17-DETACHED-WORK]
-@state::IN-PROGRESS⚡{run-202612061150 2/3 blocks✓}
+@state::BLOCKS DONE 3/3✓{run-202612061150}{FINAL REVIEW runs after this update;branch local,¬pushed}
 @feature::17-detached-work (detached work hands its failure to a handler)
 @branch::feature/17-detached-work (from main e69b70b;local,¬pushed)
 @plan::tasks/17-detached-work/{notes,plan}.md{TDDAB#3}
@@ -17,6 +17,11 @@
 >ctor-02::the two new constructors guard their two new parameters (ArgumentNull detached+failures) in the style of the guards already there (name,cycle,period,timeProvider | aggregator,timeProvider,period);no test covers them,as none covers the existing ones
 >test-02::WorkingProcessTests.NextCycleAsync had no deadline → returns Task<long> within Limit (5 s),existing call sites unchanged;RecordedFailures lives in Zerox.Core.Tests.Concurrency (using needed from Scheduling/Statistics tests)
 @verified-02::mutations each turned exactly its test red 5/5:cycle exception escapes the loop → RunTheNextCycleAtTheNextTick;failed cycle counted → NotCountTheCycle;stop's cancellation handed over → EndWithoutAFailure;collect escapes the crawl → HandTheFailureAndCollectAtTheNextTick
+[DECISIONS DURING EXECUTION-03]
+>doc-03::CHANGELOG had only [1.0.0] (version.build still 0) → new [Unreleased] section:Zerox.Core entries (detached work as a service;the two loops) + Breaking (OwnerQueue.StartDetached removed → IDetachedWork.Start;the two constructors take detached+failures first);CLAUDE.md rule "No exception is hidden" + "work started detached hands an escaping exception to IDetachedFailures (the process goes on)";catalog rows 13 (¬StartDetached),14 (IDetachedWork,DetachedWork,IDetachedFailures),29+53 ("a failed cycle is handed to the failures and the next one runs")
+>test-03::OwnerQueueTests.Should_AcceptAJobFromDetachedWork_WhenStartedWithStartDetached deleted (same behaviour as DetachedWorkTests.Should_AcceptAJobOfTheCallersQueue_WhenStartedFromAJobOfThatQueue);+Should_NameTheDetachedWork_WhenAJobAwaitsAJobOfItsOwnQueue (red first:the message named OwnerQueue.StartDetached)
+!plan-03::the block's focused filter is "*OwnQueue*" (¬ *OwnerQueue*):it matches 3 tests by their names (…OwnQueue…) and works;reported,¬changed
+!consumer-03::assetforge (parent repository,read-only lookup,¬touched) calls OwnerQueue.StartDetached at 25 places in 16 files (Assetforge.Domain,Api,Runner) and new WorkingProcess(name,cycle,period,time) at 2 (Domain/Storage/Place.cs:82,Runner/RunnerLink.cs:172),new RemoteDataProvider at 0 → it breaks when its submodule pointer moves to this branch;it adapts by its own plan
 
 [16-VALUES-ON-LOAD-OPTIONS]
 @state::DONE✓{run-202611261451 3/3 blocks,FINAL REVIEW✓}{branch committed,¬pushed;close with /dev:j-close (final gate+PostgreSQL,merge,push)}

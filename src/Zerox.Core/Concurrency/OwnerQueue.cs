@@ -34,7 +34,7 @@ public sealed class OwnerQueue : IDisposable, IAsyncDisposable
         ArgumentNullException.ThrowIfNull(job);
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (Running.Value == this)
-            throw new InvalidOperationException("A job awaited a job of its own queue: it would wait for itself. Start the work with OwnerQueue.StartDetached.");
+            throw new InvalidOperationException("A job awaited a job of its own queue: it would wait for itself. Start the work with IDetachedWork.Start.");
 
         var item = new Job<T>(job);
         Interlocked.Increment(ref _pending);
@@ -45,15 +45,6 @@ public sealed class OwnerQueue : IDisposable, IAsyncDisposable
         }
         StartConsumerWhenIdle();
         return item.Task;
-    }
-
-    // Starts work outside the caller's flow (nothing of the caller's AsyncLocal state is inherited, so the work
-    // may queue jobs later); an exception escaping the work stops the process instead of disappearing.
-    public static void StartDetached(Func<Task> work)
-    {
-        ArgumentNullException.ThrowIfNull(work);
-        using (ExecutionContext.SuppressFlow())
-            ThreadPool.QueueUserWorkItem(static async w => await w().ConfigureAwait(false), work, preferLocal: false);
     }
 
     public void Dispose()

@@ -4,6 +4,20 @@ All notable changes to this project are written here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A release is a git tag `v<major>.<minor>.<patch>` on `main`;
 every assembly carries the version `1.0.<n>` of `version.build`.
 
+## [Unreleased]
+
+### Zerox.Core
+- Concurrency: detached work as a service — `IDetachedWork.Start(work, what)` starts work nobody awaits, outside the
+  caller's flow, and hands an exception escaping it to `IDetachedFailures.Failed(failure, what)` with the work's
+  words: the process goes on. A cancellation escaping the work is its end. `DetachedWork` is the implementation.
+- Scheduling and statistics: `WorkingProcess` and `RemoteDataProvider` start their loop through the detached work; a
+  cycle (a collect) that throws is handed to the failures with the loop's name and the next one runs, not counted.
+
+### Breaking
+- `OwnerQueue.StartDetached` is removed: start the work through `IDetachedWork.Start`.
+- `WorkingProcess` and `RemoteDataProvider` take the detached work and the failures as their first two constructor
+  arguments.
+
 ## [1.0.0] - 2026-11-27
 
 The first release. The library is consumed as a git submodule pinned at this tag (see the README).
