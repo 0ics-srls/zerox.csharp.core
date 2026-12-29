@@ -35,6 +35,27 @@ public sealed class AsyncCommandTests
     });
 
     [Fact]
+    public Task Should_KeepTheScopeUntilTheWorkEnds_WhenARequeryHandlerThrows() => HeadlessUi.RunAsync(async () =>
+    {
+        using var terminator = new Terminator(new FakeTimeProvider());
+        var gate = new TaskCompletionSource();
+        var command = AsyncCommand.Create(_ => gate.Task, terminator);
+        command.CanExecuteChanged += (_, _) =>
+        {
+            if (command.Execution.IsRunning)
+                throw new InvalidOperationException("The handler failed.");
+        };
+
+        var run = command.ExecuteAsync();
+        var endedBeforeTheWork = run.IsCompleted;
+        gate.SetResult();
+        var ended = async () => await run;
+
+        (await ended.Should().ThrowAsync<InvalidOperationException>()).WithMessage("The handler failed.");
+        endedBeforeTheWork.Should().BeFalse();
+    });
+
+    [Fact]
     public Task Should_NotStartTwice_WhenExecutedDuringItsRun() => HeadlessUi.RunAsync(async () =>
     {
         using var terminator = new Terminator(new FakeTimeProvider());

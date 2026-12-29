@@ -152,6 +152,21 @@ public sealed class OwnerQueueTests
     }
 
     [Fact]
+    public async Task Should_EndTheJobRunOrCanceled_WhenDisposedWhileItStarts()
+    {
+        for (var i = 0; i < 1000; i++)
+        {
+            var queue = new OwnerQueue();
+            var job = queue.RunAsync(_ => Task.CompletedTask);
+
+            await queue.DisposeAsync().AsTask().WaitAsync(Limit, Ct);
+
+            job.IsCompleted.Should().BeTrue();
+            job.IsFaulted.Should().BeFalse();
+        }
+    }
+
+    [Fact]
     public void Should_ThrowObjectDisposed_WhenRunAfterDispose()
     {
         var queue = new OwnerQueue();

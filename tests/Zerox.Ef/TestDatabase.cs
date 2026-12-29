@@ -50,13 +50,8 @@ public sealed class TestDatabase : IAsyncDisposable
             await _sqlite.DisposeAsync();
             return;
         }
-        var server = new NpgsqlConnectionStringBuilder(_postgres) { Pooling = false };
-        var name = server.Database;
-        server.Database = "postgres";
         NpgsqlConnection.ClearAllPools();
-        await using var connection = new NpgsqlConnection(server.ConnectionString);
-        await connection.OpenAsync();
-        await using var drop = new NpgsqlCommand($"DROP DATABASE IF EXISTS \"{name}\" WITH (FORCE)", connection);
-        await drop.ExecuteNonQueryAsync();
+        await using var context = new DbContext(new DbContextOptionsBuilder().UseNpgsql(_postgres).Options);
+        await context.Database.EnsureDeletedAsync();
     }
 }

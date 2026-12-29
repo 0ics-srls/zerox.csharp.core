@@ -69,14 +69,7 @@ public sealed class AsyncCommand<T> : ICommandWithInfo
             _cancel.Begin(scope);
             try
             {
-                var work = _execute(parameter, scope);
-                var observed = Execution.ObserveAsync(work);
-                _starting = false;
-                RaiseCanExecuteChanged();
-                await observed.ConfigureAwait(true);
-                IsTimedOut = scope.State == CancellationState.TimedOut;
-                if (work.IsFaulted)
-                    await work.ConfigureAwait(true);   // the failure reaches the caller
+                await RunAsync(parameter, scope).ConfigureAwait(true);
                 return true;
             }
             finally
@@ -89,6 +82,26 @@ public sealed class AsyncCommand<T> : ICommandWithInfo
             _starting = false;
             RaiseCanExecuteChanged();
         }
+    }
+
+    // It ends only after the work: whatever a handler throws, the work never outlives its scope.
+    private async Task RunAsync(T? parameter, CancellationScope scope)
+    {
+        var work = _execute(parameter, scope);
+        try
+        {
+            var observed = Execution.ObserveAsync(work);
+            _starting = false;
+            RaiseCanExecuteChanged();
+            await observed.ConfigureAwait(true);
+        }
+        finally
+        {
+            await work.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
+        }
+        IsTimedOut = scope.State == CancellationState.TimedOut;
+        if (work.IsFaulted)
+            await work.ConfigureAwait(true);   // the failure reaches the caller
     }
 
     // the requery follows the UI thread's rule: at once on it, posted from another thread, on the caller where no application runs

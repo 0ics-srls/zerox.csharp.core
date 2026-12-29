@@ -74,8 +74,8 @@ public sealed class SearchTests : IAsyncLifetime
     {
         await using var context = Db.NewContext();
 
-        var rows = () => LoadAsync(context, new DataSourceLoadOptionsBase());
-        var columns = () => LoadAsync(context, new DataSourceLoadOptionsBase { Select = ["Name"] });
+        var rows = async () => await LoadAsync(context, new DataSourceLoadOptionsBase());
+        var columns = async () => await LoadAsync(context, new DataSourceLoadOptionsBase { Select = ["Name"] });
 
         (await rows.Should().ThrowAsync<InvalidRequestException>()).Which.Message.Should().Contain("Take");
         (await columns.Should().ThrowAsync<InvalidRequestException>()).Which.Message.Should().Contain("Take");
@@ -86,8 +86,8 @@ public sealed class SearchTests : IAsyncLifetime
     {
         await using var context = Db.NewContext();
 
-        var aboveDefault = () => LoadAsync(context, new DataSourceLoadOptionsBase { Take = Search.DefaultMaxTake + 1 });
-        var aboveOwn = () => LoadAsync(context, new DataSourceLoadOptionsBase { Take = 11 }, maxTake: 10);
+        var aboveDefault = async () => await LoadAsync(context, new DataSourceLoadOptionsBase { Take = Search.DefaultMaxTake + 1 });
+        var aboveOwn = async () => await LoadAsync(context, new DataSourceLoadOptionsBase { Take = 11 }, maxTake: 10);
         var atOwn = await LoadAsync(context, new DataSourceLoadOptionsBase { Take = 10 }, maxTake: 10);
 
         await aboveDefault.Should().ThrowAsync<InvalidRequestException>();
@@ -132,7 +132,7 @@ public sealed class SearchTests : IAsyncLifetime
         await using var context = Db.NewContext();
 
         // The validator lets a [NotMapped] property through (it exists); the database cannot sort on it.
-        var rows = () => LoadAsync(context, new DataSourceLoadOptionsBase { Sort = [new SortingInfo { Selector = "Display" }], Take = 5 });
+        var rows = async () => await LoadAsync(context, new DataSourceLoadOptionsBase { Sort = [new SortingInfo { Selector = "Display" }], Take = 5 });
 
         (await rows.Should().ThrowAsync<InvalidRequestException>()).Which.InnerException.Should().NotBeNull();
     }
@@ -156,7 +156,7 @@ public sealed class SearchTests : IAsyncLifetime
             case "Select": options.Select = ["Secret"]; break;
         }
 
-        var search = () => LoadAsync(context, options);
+        var search = async () => await LoadAsync(context, options);
 
         (await search.Should().ThrowAsync<InvalidRequestException>()).Which.Message.Should().Contain("'Secret' cannot be read here");
     }
@@ -227,7 +227,7 @@ public sealed class SearchTests : IAsyncLifetime
     {
         await using var context = Db.NewContext();
 
-        var withSelect = () => LoadAsync(context, new DataSourceLoadOptionsBase
+        var withSelect = async () => await LoadAsync(context, new DataSourceLoadOptionsBase
         {
             Group = [new GroupingInfo { Selector = "Kind" }],
             Select = ["Name"],

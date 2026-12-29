@@ -11,13 +11,18 @@ public sealed class OwnerQueue : IDisposable, IAsyncDisposable
 
     private readonly Channel<Job> _jobs = Channel.CreateUnbounded<Job>(new UnboundedChannelOptions { SingleReader = true });
     private readonly CancellationTokenSource _lifetime = new();
+    private readonly CancellationToken _stopping;   // taken once: the source gives no token after its disposal
     private readonly TaskCompletionSource _stopped = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private int _pending;
     private int _consuming;    // 1 while a consumer runs
-    private volatile bool _disposed;
+    private int _disposed;     // 1 from the first disposal on
+
+    public OwnerQueue() => _stopping = _lifetime.Token;
 
     // Queued plus running jobs.
     public int PendingCount => Volatile.Read(ref _pending);
+
+    private bool IsDisposed => Volatile.Read(ref _disposed) == 1;
 
     public Task RunAsync(Func<CancellationToken, Task> job)
     {
@@ -32,7 +37,7 @@ public sealed class OwnerQueue : IDisposable, IAsyncDisposable
     public Task<T> RunAsync<T>(Func<CancellationToken, Task<T>> job)
     {
         ArgumentNullException.ThrowIfNull(job);
-        ObjectDisposedException.ThrowIf(_disposed, this);
+        ObjectDisposedException.ThrowIf(IsDisposed, this);
         if (Running.Value == this)
             throw new InvalidOperationException("A job awaited a job of its own queue: it would wait for itself. Start the work with IDetachedWork.Start.");
 
@@ -49,11 +54,11 @@ public sealed class OwnerQueue : IDisposable, IAsyncDisposable
 
     public void Dispose()
     {
-        if (_disposed)
+        if (Interlocked.Exchange(ref _disposed, 1) == 1)
             return;
-        _disposed = true;
         _jobs.Writer.TryComplete();
         _lifetime.Cancel();
+        _lifetime.Dispose();       // the token stays canceled for the job in flight and the queued ones
         StartConsumerWhenIdle();   // drains: every queued job is canceled
     }
 
@@ -73,7 +78,7 @@ public sealed class OwnerQueue : IDisposable, IAsyncDisposable
     // A job left the queue (run, canceled or refused): the last one after the disposal tells that the queue stopped.
     private void Ended()
     {
-        if (Interlocked.Decrement(ref _pending) == 0 && _disposed)
+        if (Interlocked.Decrement(ref _pending) == 0 && IsDisposed)
             _stopped.TrySetResult();
     }
 
@@ -92,13 +97,13 @@ public sealed class OwnerQueue : IDisposable, IAsyncDisposable
             {
                 try
                 {
-                    if (_lifetime.IsCancellationRequested)
+                    if (_stopping.IsCancellationRequested)
                     {
                         job.Cancel();
                         continue;
                     }
                     Running.Value = this;
-                    await job.RunAsync(_lifetime.Token).ConfigureAwait(false);
+                    await job.RunAsync(_stopping).ConfigureAwait(false);
                 }
                 finally
                 {

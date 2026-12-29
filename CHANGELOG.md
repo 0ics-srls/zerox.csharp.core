@@ -18,6 +18,11 @@ every assembly carries the version `1.0.<n>` of `version.build`.
 - `WorkingProcess` and `RemoteDataProvider` take the detached work and the failures as their first two constructor
   arguments.
 
+### Fixed
+
+- `AsyncCommand`: a run ends only after its work, also when a handler of `CanExecuteChanged` throws; the scope is no longer disposed under a running work.
+- `OwnerQueue`: the disposal releases its cancellation source; the token stays canceled for the jobs.
+
 ## [1.0.0] - 2026-11-27
 
 The first release. The library is consumed as a git submodule pinned at this tag (see the README).

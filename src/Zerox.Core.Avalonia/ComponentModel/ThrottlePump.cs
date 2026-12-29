@@ -8,7 +8,7 @@ namespace Zerox.Core.Avalonia.ComponentModel;
 internal sealed class ThrottlePump
 {
     private static readonly Dictionary<(TimeProvider, TimeSpan), ThrottlePump> Pumps = [];
-    private readonly ConcurrentQueue<PropertyContainer> _waiting = new();
+    private readonly ConcurrentQueue<Action> _waiting = new();   // the flush of each container that asked
     private readonly ITimer _timer;   // referenced here so the timer lives
 
     private ThrottlePump(TimeProvider time, TimeSpan interval)
@@ -27,13 +27,13 @@ internal sealed class ThrottlePump
         }
     }
 
-    public void Enqueue(PropertyContainer container) => _waiting.Enqueue(container);
+    public void Enqueue(PropertyContainer container) => _waiting.Enqueue(container.Flush);
 
     // Only the containers waiting when the tick starts: one that asks again during the flush waits for the next tick.
     private void Tick()
     {
         var count = _waiting.Count;
-        for (var i = 0; i < count && _waiting.TryDequeue(out var container); i++)
-            container.Flush();
+        for (var i = 0; i < count && _waiting.TryDequeue(out var flush); i++)
+            flush();
     }
 }
