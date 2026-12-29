@@ -25,7 +25,7 @@
 ## Linting
 @lint-astgrep: ast-grep scan --globs '!externals/**' --globs '!**/Migrations/**' --globs '!**/*.Designer.cs' --globs '!**/*.g.cs' --globs '!**/*.g.i.cs' --globs '!**/*.generated.cs' --globs '!**/*.feature.cs' --off=no-sealed-class
 @closed-classes: allowed — the whole repository: `internal sealed` by default, `public` is a decision (CLAUDE.md, Rules)
-@lint-backend: dotnet build zerox.csharp.core.slnx
+@lint-backend: dotnet build zerox.csharp.core.slnx -warnaserror
 @lint-scripts: git ls-files -z '*.sh' | xargs -0 -r shellcheck --severity=warning
 
 ## Tests — by level
@@ -37,7 +37,7 @@
 @test-slow: dotnet test --solution zerox.csharp.core.slnx --stop-on-fail on
 @test-e2e: none
 @bench: none
-@gate-final: dotnet build zerox.csharp.core.slnx && ast-grep scan --globs '!externals/**' --globs '!**/Migrations/**' --globs '!**/*.Designer.cs' --globs '!**/*.g.cs' --globs '!**/*.g.i.cs' --globs '!**/*.generated.cs' --globs '!**/*.feature.cs' --off=no-sealed-class && git ls-files -z '*.sh' | xargs -0 -r shellcheck --severity=warning && dotnet test --solution zerox.csharp.core.slnx --stop-on-fail on && tools/test-postgres.sh
+@gate-final: dotnet build zerox.csharp.core.slnx -warnaserror && ast-grep scan --globs '!externals/**' --globs '!**/Migrations/**' --globs '!**/*.Designer.cs' --globs '!**/*.g.cs' --globs '!**/*.g.i.cs' --globs '!**/*.generated.cs' --globs '!**/*.feature.cs' --off=no-sealed-class && git ls-files -z '*.sh' | xargs -0 -r shellcheck --severity=warning && dotnet test --solution zerox.csharp.core.slnx --stop-on-fail on && tools/test-postgres.sh
 
 ## Run
 @start-backend: none

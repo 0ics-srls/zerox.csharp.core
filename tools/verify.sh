@@ -15,7 +15,7 @@ step() {   # step <k> <name> <function>
   fi
 }
 
-build() { dotnet build zerox.csharp.core.slnx; }
+build() { dotnet build zerox.csharp.core.slnx -warnaserror; }
 tests() { dotnet test --solution zerox.csharp.core.slnx; }
 # the rules of sgconfig.yml (the ai-agent pack, copied to .ast-grep/; closed classes are allowed here); ast-grep missing is a failure:
 # a check that cannot run proves nothing
