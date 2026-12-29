@@ -31,6 +31,12 @@ public class EntityService<T>(IRepository<T> repository) : IEntityService<T> whe
     /// </summary>
     protected virtual IQueryable<T> SearchSource() => Repository.Query();
 
+    /// <summary>
+    /// The names of the fields an update writes: every field a client may write
+    /// (<see cref="EntityFields.Editable{T}"/>); a service that lets fewer change overrides it.
+    /// </summary>
+    protected virtual IReadOnlyCollection<string> EditableFields => EntityFields.Editable<T>();
+
     /// <inheritdoc />
     public virtual Task<OpResult<Loaded>> LoadAsync(LoadOptions options, CancellationToken ct = default)
     {
@@ -74,7 +80,7 @@ public class EntityService<T>(IRepository<T> repository) : IEntityService<T> whe
         ArgumentNullException.ThrowIfNull(entity);
         return RunAsync(async c =>
         {
-            Repository.Update(entity, EntityFields.Editable<T>());
+            Repository.Update(entity, EditableFields);
             if (!await SaveUnlessMissingAsync(entity.Id, c).ConfigureAwait(false))
                 return OpResult.NotFound<T>();
             return OpResult.Ok(await Repository.Query().SingleAsync(e => e.Id == entity.Id, c).ConfigureAwait(false));
@@ -93,10 +99,8 @@ public class EntityService<T>(IRepository<T> repository) : IEntityService<T> whe
         }, ct);
 
     /// <summary>
-    /// Runs an operation and turns what it throws into its status: <see cref="InvalidRequestException"/> →
-    /// Invalid, <see cref="StaleVersionException"/> or an optimistic-lock conflict → Conflict, anything else
-    /// (cancellation included) → Faulted with the exception. The one place where an exception becomes an outcome:
-    /// every operation of the base and of a derived service runs through it.
+    /// Runs an operation and turns what it throws into its outcome (<see cref="OutcomeOf{TResult}"/>). The one place
+    /// where an exception becomes an outcome: every operation of the base and of a derived service runs through it.
     /// </summary>
     protected async Task<OpResult<TResult>> RunAsync<TResult>(Func<CancellationToken, Task<OpResult<TResult>>> operation, CancellationToken ct)
     {
@@ -105,23 +109,28 @@ public class EntityService<T>(IRepository<T> repository) : IEntityService<T> whe
         {
             return await operation(ct).ConfigureAwait(false);
         }
-        catch (InvalidRequestException e)
+        catch (Exception failure)
         {
-            return OpResult.Invalid<TResult>(e.Message);
-        }
-        catch (StaleVersionException e)
-        {
-            return OpResult.Conflict<TResult>(e.Message);
-        }
-        catch (DbUpdateConcurrencyException e) when (OptimisticLockConflict.Is(e))
-        {
-            return OpResult.Conflict<TResult>(ChangedSince);
-        }
-        catch (Exception e)
-        {
-            return OpResult.Faulted<TResult>(e);
+            return OutcomeOf<TResult>(failure);
         }
     }
+
+    /// <summary>
+    /// The outcome of an exception an operation threw: <see cref="InvalidRequestException"/> → Invalid,
+    /// <see cref="StaleVersionException"/> or an optimistic-lock conflict → Conflict, anything else (cancellation
+    /// included) → Faulted with the exception. A service with a failure of its own — a unique key the database
+    /// refuses — overrides it, answers that one and leaves the others to the base. It never throws: what it throws
+    /// would reach the caller, who expects an outcome.
+    /// </summary>
+    /// <typeparam name="TResult">The type of the value the operation would have carried.</typeparam>
+    /// <param name="failure">What the operation threw.</param>
+    protected virtual OpResult<TResult> OutcomeOf<TResult>(Exception failure) => failure switch
+    {
+        InvalidRequestException e => OpResult.Invalid<TResult>(e.Message),
+        StaleVersionException e => OpResult.Conflict<TResult>(e.Message),
+        DbUpdateConcurrencyException e when OptimisticLockConflict.Is(e) => OpResult.Conflict<TResult>(ChangedSince),
+        _ => OpResult.Faulted<TResult>(failure),
+    };
 
     /// <summary>
     /// Saves a caller's write. An UPDATE or DELETE that hit no row fails the same way whether the row is missing

@@ -10,6 +10,8 @@ every assembly carries the version `2.0.<n>` of `version.build`.
 - Every class and record is open to inheritance: none is `sealed` any more.
 - Zerox.Ef: `Repository<T>` is public and its operations are virtual, with the context in `Db`: an application derives it
   and registers its class as `IRepository<T>` of an entity, or of every entity.
+- Zerox.Ef: a service overrides `EntityService<T>.EditableFields` to let an update write fewer fields, and
+  `EntityService<T>.OutcomeOf` to give an exception of its own its outcome.
 
 ### Fixed
 - `DetachedWork` refuses a null `IDetachedFailures` when it is built; before, the first work that failed stopped the process.
