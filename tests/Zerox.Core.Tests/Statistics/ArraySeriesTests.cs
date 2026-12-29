@@ -4,7 +4,7 @@ using Zerox.Core.Statistics;
 
 namespace Zerox.Core.Tests.Statistics;
 
-public sealed class ArraySeriesTests
+public class ArraySeriesTests
 {
     [Fact]
     public void ArraySeries()

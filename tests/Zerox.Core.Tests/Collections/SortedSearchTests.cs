@@ -3,7 +3,7 @@ using Zerox.Core.Collections;
 
 namespace Zerox.Core.Tests.Collections;
 
-public sealed class SortedSearchTests
+public class SortedSearchTests
 {
     private static readonly int[] Sample = [1, 2, 2, 2, 5];
 

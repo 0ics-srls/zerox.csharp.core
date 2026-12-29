@@ -7,7 +7,7 @@ using Zerox.Core.Identity;
 namespace Zerox.Core.Statistics;
 
 // A series of rows (one value per channel): the last `capacity` rows and per-channel statistics.
-public sealed class ArraySeries<TKey, TValue> : ISeries
+public class ArraySeries<TKey, TValue> : ISeries
     where TKey : struct, IComparable<TKey>
     where TValue : struct, INumber<TValue>
 {

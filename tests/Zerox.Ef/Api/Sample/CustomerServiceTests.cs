@@ -14,7 +14,7 @@ using Zerox.Ef.Tests;
 namespace Zerox.Ef.Api.Tests.Sample;
 
 // The example at the service level: the unit of work of the merge, the one-field rename, as results.
-public sealed class CustomerServiceTests : IAsyncLifetime
+public class CustomerServiceTests : IAsyncLifetime
 {
     // Seeded ids: Acme = 1, Bolt = 2, Cargo = 3 (order i belongs to customer i % 3 → Bolt, Cargo, Acme…).
     private const int Acme = 1;
@@ -165,7 +165,7 @@ public sealed class CustomerServiceTests : IAsyncLifetime
         (await StoredAsync(Acme)).Name.Should().Be(read.Name);
     }
 
-    private sealed class FailingDelete : DbCommandInterceptor
+    private class FailingDelete : DbCommandInterceptor
     {
         public override ValueTask<InterceptionResult<DbDataReader>> ReaderExecutingAsync(
             DbCommand command, CommandEventData eventData, InterceptionResult<DbDataReader> result, CancellationToken cancellationToken = default) =>

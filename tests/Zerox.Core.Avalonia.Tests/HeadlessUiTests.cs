@@ -4,7 +4,7 @@ namespace Zerox.Core.Avalonia.Tests;
 
 // The UI thread is recognised by Avalonia's synchronization context: on the headless platform
 // Dispatcher.UIThread.CheckAccess() answers true on any thread, so it proves nothing.
-public sealed class HeadlessUiTests
+public class HeadlessUiTests
 {
     [Fact]
     public Task Should_RunOnTheUiThread_WhenTheBodyIsDispatchedThroughTheSession()

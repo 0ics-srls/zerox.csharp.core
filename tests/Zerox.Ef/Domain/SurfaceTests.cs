@@ -3,7 +3,7 @@ using Zerox.Ef.Core;
 namespace Zerox.Ef.Domain.Tests;
 
 // The lock is the database's row version: nothing of the application writes a version, nothing pins one.
-public sealed class SurfaceTests
+public class SurfaceTests
 {
     [Fact]
     public void Should_ExposeNoVersionType_WhenTheCoreIsInspected() =>

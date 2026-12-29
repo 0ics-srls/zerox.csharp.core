@@ -6,7 +6,7 @@ namespace Zerox.Ef.Api.Tests;
 
 // The transport never touches the storage: the controller of an entity is built on its service, and the
 // storage members of the old base are gone.
-public sealed class ControllerSurfaceTests
+public class ControllerSurfaceTests
 {
     private const BindingFlags Every = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
 

@@ -3,7 +3,7 @@ using Zerox.Core.Avalonia.Commands;
 
 namespace Zerox.Core.Avalonia.Tests.Commands;
 
-public sealed class ObservableTaskTests
+public class ObservableTaskTests
 {
     [Fact]
     public Task Should_FollowTheTask_WhenItRunsAndEnds() => HeadlessUi.RunAsync(async () =>

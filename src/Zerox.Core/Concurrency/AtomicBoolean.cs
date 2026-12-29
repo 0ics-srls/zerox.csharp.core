@@ -1,7 +1,7 @@
 namespace Zerox.Core.Concurrency;
 
 // A boolean changed atomically; the callback runs only when the value really changes.
-public sealed class AtomicBoolean(bool initialValue = false, Action? changed = null)
+public class AtomicBoolean(bool initialValue = false, Action? changed = null)
 {
     private int _value = initialValue ? 1 : 0;
 

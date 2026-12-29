@@ -3,7 +3,7 @@ using FastDeepCloner;
 namespace Zerox.Core.Editing;
 
 // A member that differs between two objects (its path and the two values as text).
-public sealed record MemberDifference(string MemberPath, string? Value1, string? Value2);
+public record MemberDifference(string MemberPath, string? Value1, string? Value2);
 
 // Deep clone by fields and member-by-member comparison of plain objects.
 public static class PocoExtensions

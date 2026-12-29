@@ -6,7 +6,7 @@ namespace Zerox.Core.Statistics;
 // Periodically sends the new points of chosen series (or groups) through the Updates channel. A collect
 // that throws is told to the failures and the next tick collects. The crawl is work nobody awaits: it
 // starts through the detached work, outside the caller's flow.
-public sealed class RemoteDataProvider : IAsyncDisposable
+public class RemoteDataProvider : IAsyncDisposable
 {
     private const string CrawlWords = "The statistics' crawl";
 

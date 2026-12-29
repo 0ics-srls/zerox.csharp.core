@@ -6,7 +6,7 @@ using Zerox.Ef.Domain;
 namespace Zerox.Ef.Api.Tests.Sample.Domain;
 
 // The service of orders: the base's operations, and the close, run through RunAsync.
-public sealed class OrderService(IRepository<Order> orders) : EntityService<Order>(orders), IOrderService
+public class OrderService(IRepository<Order> orders) : EntityService<Order>(orders), IOrderService
 {
     // The example of a massive operation: many rows updated without loading them.
     public Task<OpResult<int>> CloseBeforeAsync(DateOnly date, CancellationToken ct = default) =>

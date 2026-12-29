@@ -3,7 +3,7 @@ using Zerox.Core.Identity;
 namespace Zerox.Core.Statistics;
 
 // A named set of series, by their ids: a list of exact ids or an id prefix.
-public sealed class SeriesGroup
+public class SeriesGroup
 {
     private readonly Predicate<HierId> _contains;
 

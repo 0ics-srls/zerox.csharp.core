@@ -7,7 +7,7 @@ using Zerox.Ef.Core;
 namespace Zerox.Ef.Api.Tests.Sample;
 
 // The example at the database level: the repositories of the sample application.
-public sealed class SampleRepositoryTests : IAsyncLifetime
+public class SampleRepositoryTests : IAsyncLifetime
 {
     private SampleApp? _app;
 

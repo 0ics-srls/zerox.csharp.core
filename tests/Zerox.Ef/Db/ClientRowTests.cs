@@ -7,7 +7,7 @@ namespace Zerox.Ef.Db.Tests;
 
 // A row as the client sent it, saved or deleted at the version the client read, without reading it first:
 // the database refuses a row changed since. The lock is proved on PostgreSQL; SQLite has none.
-public sealed class ClientRowTests : IAsyncLifetime
+public class ClientRowTests : IAsyncLifetime
 {
     private const string PostgresOnly = "SQLite has no row version: the lock is proved on PostgreSQL.";
     private const string SqliteOnly = "SQLite only.";

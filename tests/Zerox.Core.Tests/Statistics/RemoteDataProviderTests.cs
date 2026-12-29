@@ -6,7 +6,7 @@ using Zerox.Core.Tests.Concurrency;
 
 namespace Zerox.Core.Tests.Statistics;
 
-public sealed class RemoteDataProviderTests
+public class RemoteDataProviderTests
 {
     private static readonly TimeSpan Period = RemoteDataProvider.DefaultPeriod;
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(5);
@@ -182,7 +182,7 @@ public sealed class RemoteDataProviderTests
     }
 
     // A series whose first update throws: the next one answers its only point.
-    private sealed class ThrowingOnceSeries : ISeries
+    private class ThrowingOnceSeries : ISeries
     {
         private int _updates;
 

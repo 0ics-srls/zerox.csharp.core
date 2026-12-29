@@ -5,7 +5,7 @@ namespace Zerox.Ef.Domain.Tests;
 
 // EF fails every UPDATE or DELETE that hits no row the same way; the conflict belongs only to the opt-in lock,
 // recognised by a concurrency token on the failed entry.
-public sealed class OptimisticLockConflictTests : IAsyncLifetime
+public class OptimisticLockConflictTests : IAsyncLifetime
 {
     private TestDb? _database;
 

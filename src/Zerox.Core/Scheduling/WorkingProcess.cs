@@ -6,7 +6,7 @@ namespace Zerox.Core.Scheduling;
 // wait). A cycle that throws is told to the failures with the process's name and is not counted: the next
 // cycle runs at the next tick. The cancellation the stop itself asked for ends the loop and is no failure.
 // The loop is work nobody awaits: it starts through the detached work, outside the caller's flow.
-public sealed class WorkingProcess : IAsyncDisposable
+public class WorkingProcess : IAsyncDisposable
 {
     private readonly IDetachedWork _detached;
     private readonly IDetachedFailures _failures;

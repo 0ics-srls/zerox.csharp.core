@@ -5,7 +5,7 @@ using Zerox.Ef.Api.Tests.Sample.Db;
 
 namespace Zerox.Ef.Api.Tests.Sample.Api;
 
-public sealed class CustomersController(ICustomerService customers) : EntityController<Customer>(customers)
+public class CustomersController(ICustomerService customers) : EntityController<Customer>(customers)
 {
     // A unit of work behind an action: 204, 404 when a customer does not exist, 400 when both are the same.
     // A project's own action declares its answers; the 400 and the errors of the middleware are in the document

@@ -6,7 +6,7 @@ namespace Zerox.Core.Validation;
 
 // The errors of one object: its rules per property, then its validatable children. A component the
 // object holds; the object forwards INotifyDataErrorInfo to it.
-public sealed class Validator<T> : INotifyDataErrorInfo, IValidatable
+public class Validator<T> : INotifyDataErrorInfo, IValidatable
     where T : class
 {
     private readonly Lock _lock = new();

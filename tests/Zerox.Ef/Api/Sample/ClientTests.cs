@@ -7,7 +7,7 @@ namespace Zerox.Ef.Api.Tests.Sample;
 // type-checked and linted, and run against the Sample on a real port. It needs Node (22.18 or later) and the npm
 // registry, so it is an integration test.
 [Trait("Category", "Integration")]
-public sealed class ClientTests : IAsyncLifetime
+public class ClientTests : IAsyncLifetime
 {
     private SampleApp? _app;
 

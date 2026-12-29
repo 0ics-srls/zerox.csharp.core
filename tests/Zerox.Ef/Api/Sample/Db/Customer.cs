@@ -4,7 +4,7 @@ using Zerox.Ef.Core;
 
 namespace Zerox.Ef.Api.Tests.Sample.Db;
 
-public sealed class Customer : IEntity
+public class Customer : IEntity
 {
     public int Id { get; set; }
 

@@ -6,7 +6,7 @@ namespace Zerox.Ef.Api.Tests.Sample;
 
 // One error format, the platform's: every failure — the ones the framework produces too — is a
 // ProblemDetails with its status and the code of the domain, and the document says so.
-public sealed class ProblemDetailsTests : IAsyncLifetime
+public class ProblemDetailsTests : IAsyncLifetime
 {
     private SampleApp? _app;
 

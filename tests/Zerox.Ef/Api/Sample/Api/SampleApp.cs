@@ -16,7 +16,7 @@ namespace Zerox.Ef.Api.Tests.Sample.Api;
 
 // The example application: what a project writes in its Program.cs, in Development, with the test
 // database — on TestServer, or on a real port for a client outside the process (the TypeScript one).
-public sealed class SampleApp : IAsyncDisposable
+public class SampleApp : IAsyncDisposable
 {
     private readonly TestDatabase _database;
     private readonly WebApplication _app;

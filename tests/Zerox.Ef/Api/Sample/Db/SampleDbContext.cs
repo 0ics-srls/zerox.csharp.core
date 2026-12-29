@@ -4,7 +4,7 @@ using Zerox.Ef.Db;
 namespace Zerox.Ef.Api.Tests.Sample.Db;
 
 // All a project writes for its context: DbContext + IDbContext, its sets, its model.
-public sealed class SampleDbContext(DbContextOptions<SampleDbContext> options) : DbContext(options), IDbContext
+public class SampleDbContext(DbContextOptions<SampleDbContext> options) : DbContext(options), IDbContext
 {
     public DbSet<Customer> Customers => Set<Customer>();
 

@@ -9,7 +9,7 @@ using OpStatus = Zerox.Ef.Core.OpStatus;
 
 namespace Zerox.Ef.Domain.Tests;
 
-public sealed class SearchTests : IAsyncLifetime
+public class SearchTests : IAsyncLifetime
 {
     private TestDb? _database;
 
@@ -257,7 +257,7 @@ public sealed class SearchTests : IAsyncLifetime
     // --- the library's own options, on any query ---
 
     // A row of a projection: what a service shows instead of an entity.
-    public sealed class ItemLine
+    public class ItemLine
     {
         public string Name { get; init; } = string.Empty;
 

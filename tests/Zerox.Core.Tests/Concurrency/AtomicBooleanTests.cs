@@ -2,7 +2,7 @@ using Zerox.Core.Concurrency;
 
 namespace Zerox.Core.Tests.Concurrency;
 
-public sealed class AtomicBooleanTests
+public class AtomicBooleanTests
 {
     [Fact]
     public void TestAtomicBoolean()

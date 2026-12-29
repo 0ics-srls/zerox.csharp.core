@@ -2,7 +2,7 @@ using Zerox.Core.Identity;
 
 namespace Zerox.Core.Tests.Identity;
 
-public sealed class HierIdTests
+public class HierIdTests
 {
     private static readonly string[] P1P2 = ["P1", "P2"];
 

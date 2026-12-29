@@ -5,7 +5,7 @@ using Zerox.Core.Statistics;
 
 namespace Zerox.Core.Tests.Statistics;
 
-public sealed class AggregableSourcesTests
+public class AggregableSourcesTests
 {
     public abstract class Notifier(string name) : IAggregableSource
     {
@@ -16,7 +16,7 @@ public sealed class AggregableSourcesTests
         public void Raise(string? property) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property));
     }
 
-    public sealed class SystemMonitor(string name = "Monitor") : Notifier(name)
+    public class SystemMonitor(string name = "Monitor") : Notifier(name)
     {
         private double _usedRam;
 
@@ -38,7 +38,7 @@ public sealed class AggregableSourcesTests
     }
 
     // A getter that refreshes its value and raises its own change (as the old SystemResourcesMonitor did).
-    public sealed class Refreshing() : Notifier("Refreshing")
+    public class Refreshing() : Notifier("Refreshing")
     {
         private double _load;
 
@@ -54,13 +54,13 @@ public sealed class AggregableSourcesTests
         }
     }
 
-    public sealed class Labeled() : Notifier("Labeled")
+    public class Labeled() : Notifier("Labeled")
     {
         [Aggregable]
         public string Label { get; set; } = "";
     }
 
-    public sealed class Broken() : Notifier("Broken")
+    public class Broken() : Notifier("Broken")
     {
         [Aggregable]
         public double Value => Fail(Name);

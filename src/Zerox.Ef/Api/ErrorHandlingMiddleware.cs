@@ -14,7 +14,7 @@ namespace Zerox.Ef.Api;
 // that went away is nobody's error. Every answer is a ProblemDetails written by the platform's service
 // (AddZeroxProblemDetails adds the code). When the response has already started nothing more can be
 // written: the connection is aborted.
-internal sealed class ErrorHandlingMiddleware(RequestDelegate next, IProblemDetailsService problems, ILogger<ErrorHandlingMiddleware> logger)
+internal class ErrorHandlingMiddleware(RequestDelegate next, IProblemDetailsService problems, ILogger<ErrorHandlingMiddleware> logger)
 {
     public async Task InvokeAsync(HttpContext context)
     {

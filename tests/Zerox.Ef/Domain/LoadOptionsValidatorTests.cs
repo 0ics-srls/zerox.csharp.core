@@ -8,7 +8,7 @@ namespace Zerox.Ef.Domain.Tests;
 // how it is written right. Measured on DevExtreme 5.1.0: for a value that does not convert it does not
 // throw, it returns 0 rows silently; a 4-element condition and an "xor" return every row. The filter is
 // built as it comes out of model binding: lists of strings, numbers and lists.
-public sealed class LoadOptionsValidatorTests
+public class LoadOptionsValidatorTests
 {
     private static List<object?> L(params object?[] elements) => [.. elements];
 

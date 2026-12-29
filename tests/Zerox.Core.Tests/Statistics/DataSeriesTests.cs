@@ -5,11 +5,11 @@ using Zerox.Core.Statistics;
 
 namespace Zerox.Core.Tests.Statistics;
 
-public sealed class DataSeriesTests
+public class DataSeriesTests
 {
     private static readonly DateTimeOffset Start = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
-    private sealed class SteppingKeys(DateTime start, TimeSpan step) : ISeriesKeys<DateTime>
+    private class SteppingKeys(DateTime start, TimeSpan step) : ISeriesKeys<DateTime>
     {
         private DateTime _now = start;
 
@@ -19,7 +19,7 @@ public sealed class DataSeriesTests
     }
 
     // Keys from a fake clock that moves 1 ms after every key, so every key is distinct.
-    private sealed class TickingKeys(FakeTimeProvider clock) : ISeriesKeys<DateTime>
+    private class TickingKeys(FakeTimeProvider clock) : ISeriesKeys<DateTime>
     {
         private readonly TimeKeys _keys = new(clock);
 

@@ -1,7 +1,7 @@
 namespace Zerox.Core.Scheduling;
 
 // A one-time job that does nothing until its time.
-public sealed class DelayedJob : JobBase
+public class DelayedJob : JobBase
 {
     private readonly Func<CancellationToken, Task> _action;
     private readonly TimeProvider _time;

@@ -4,7 +4,7 @@ using Avalonia.Threading;
 namespace Zerox.Core.Avalonia.Dialogs;
 
 // Message windows on the UI thread: modal on the owner when there is one, plain otherwise.
-public sealed class DialogService(Func<Window?>? owner = null) : IDialogService
+public class DialogService(Func<Window?>? owner = null) : IDialogService
 {
     // Raised on the UI thread once the window is shown.
     internal event Action<MessageWindow>? Opened;

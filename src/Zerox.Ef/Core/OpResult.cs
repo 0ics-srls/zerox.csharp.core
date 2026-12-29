@@ -57,7 +57,7 @@ public enum OpStatus
 /// <param name="Value">The result of Ok and Created; default otherwise.</param>
 /// <param name="Reason">Why it did not succeed: Conflict, Invalid, Failed, and the message of Faulted.</param>
 /// <param name="Exception">The exception of Faulted; null otherwise.</param>
-public sealed record OpResult<T>(OpStatus Status, T? Value, string? Reason, Exception? Exception)
+public record OpResult<T>(OpStatus Status, T? Value, string? Reason, Exception? Exception)
 {
     /// <summary>
     /// Ok, Created or Deleted.

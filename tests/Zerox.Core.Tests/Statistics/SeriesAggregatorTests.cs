@@ -4,7 +4,7 @@ using Zerox.Core.Statistics;
 
 namespace Zerox.Core.Tests.Statistics;
 
-public sealed class SeriesAggregatorTests
+public class SeriesAggregatorTests
 {
     private static readonly TimeKeys Keys = new(new FakeTimeProvider());
 

@@ -3,14 +3,14 @@
 # CURRENT TASK ONLY — overwrite, do not append
 
 [TASK]
-@state::PLAN
+@state::DEVELOP
 @feature::18-fixing-sealed-and-bugs
 @branch::feature/18-fixing-sealed-and-bugs
 @plan::tasks/18-fixing-sealed-and-bugs/plan.md
 @base::main=v2.0.0 (released 2026-12-29,origin+GitHub release)
 
 [NEXT]
-@plan reviewed::7 blocks,approved by /dev:j-review-plan→user runs /dev:j-cvm-exec-plan,then /dev:j-close
+⚡/dev:j-cvm-exec-plan{run-2612292115}→block by block,see progress.md;then /dev:j-close
 !decided (©User 2026-12-29)::`sealed` leaves the code,¬new rule,¬gate change;virtual only where the plan names it (143 by pattern=reverted the same day);SearchSource() narrows the search only,¬by id
 
 [OPEN]

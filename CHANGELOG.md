@@ -6,6 +6,9 @@ every assembly carries the version `2.0.<n>` of `version.build`.
 
 ## [Unreleased]
 
+### Changed
+- Every class and record is open to inheritance: none is `sealed` any more.
+
 ## [2.0.0] - 2026-12-29
 
 ### Zerox.Core

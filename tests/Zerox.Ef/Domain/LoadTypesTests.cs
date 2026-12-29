@@ -5,7 +5,7 @@ namespace Zerox.Ef.Domain.Tests;
 
 // The load types of Zerox.Ef.Core travel exactly as DevExtreme's: the options a client sends today bind, the
 // result is written with DevExtreme's names (measured on 5.1.0).
-public sealed class LoadTypesTests
+public class LoadTypesTests
 {
     // The JSON settings of the API: names as declared.
     private static readonly JsonSerializerOptions AsIs = new(JsonSerializerDefaults.Web) { PropertyNamingPolicy = null };

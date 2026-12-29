@@ -6,7 +6,7 @@ using Zerox.Core.Cancellation;
 
 namespace Zerox.Core.Avalonia.Tests.Commands;
 
-public sealed class AsyncCommandTests
+public class AsyncCommandTests
 {
     private static bool OnUi => SynchronizationContext.Current is AvaloniaSynchronizationContext;
 

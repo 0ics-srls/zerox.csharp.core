@@ -7,7 +7,7 @@ namespace Zerox.Ef.Api;
 /// <summary>
 /// A day travels as yyyy-MM-dd. A day that must be there cannot be null: null is "not set", refused as a malformed day is.
 /// </summary>
-public sealed class DateOnlyJsonConverter : JsonConverter<DateOnly>
+public class DateOnlyJsonConverter : JsonConverter<DateOnly>
 {
     /// <inheritdoc/>
     public override DateOnly Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
@@ -26,7 +26,7 @@ public sealed class DateOnlyJsonConverter : JsonConverter<DateOnly>
 /// <summary>
 /// A day that may be missing: null, or an empty string, is no day.
 /// </summary>
-public sealed class NullableDateOnlyJsonConverter : JsonConverter<DateOnly?>
+public class NullableDateOnlyJsonConverter : JsonConverter<DateOnly?>
 {
     /// <inheritdoc/>
     public override DateOnly? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

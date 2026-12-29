@@ -5,7 +5,7 @@ namespace Zerox.Ef.Domain;
 /// load options by hand (a client, an agent) cannot correct them without knowing why they are wrong.
 /// The API turns it into a 400 with the message.
 /// </summary>
-public sealed class InvalidRequestException : Exception
+public class InvalidRequestException : Exception
 {
     /// <summary>
     /// A refusal with the generic reason.

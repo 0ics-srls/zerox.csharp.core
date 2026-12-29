@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 namespace Zerox.Core.Validation;
 
 // Named values a validation passes down to the children it validates.
-public sealed class ValidationParameters
+public class ValidationParameters
 {
     private readonly ConcurrentDictionary<string, object> _values = new(StringComparer.Ordinal);
 

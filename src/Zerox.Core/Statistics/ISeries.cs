@@ -24,7 +24,7 @@ public interface IValueSeries<in TValue> : ISeries
 }
 
 // Points is the series' own point array: KeyValuePair<TKey, TValue>[], KeyValuePair<TKey, ImmutableArray<TValue>>[] or TValue[].
-public sealed record SeriesUpdate(string SeriesName, long Count, Array Points);
+public record SeriesUpdate(string SeriesName, long Count, Array Points);
 
 internal static class SeriesWindow
 {

@@ -1,6 +1,6 @@
 namespace Zerox.Ef.Domain.Tests;
 
-public sealed class EntityFieldsTests
+public class EntityFieldsTests
 {
     [Fact]
     public void Should_NameTheEditableFields_WhenAsked()

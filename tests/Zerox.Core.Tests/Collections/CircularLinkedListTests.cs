@@ -2,9 +2,9 @@ using Zerox.Core.Collections;
 
 namespace Zerox.Core.Tests.Collections;
 
-public sealed class CircularLinkedListTests
+public class CircularLinkedListTests
 {
-    private sealed record SomeData(int Val);
+    private record SomeData(int Val);
 
     [Fact]
     public void Test_Exception()

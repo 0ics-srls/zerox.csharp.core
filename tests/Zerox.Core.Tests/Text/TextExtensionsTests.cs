@@ -2,7 +2,7 @@ using Zerox.Core.Text;
 
 namespace Zerox.Core.Tests.Text;
 
-public sealed class TextExtensionsTests
+public class TextExtensionsTests
 {
     [Fact]
     public void Should_KeepTheText_WhenItFitsTheLimit()

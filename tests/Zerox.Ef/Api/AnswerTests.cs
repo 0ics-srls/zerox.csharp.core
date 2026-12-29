@@ -10,7 +10,7 @@ namespace Zerox.Ef.Api.Tests;
 
 // The one translation of an outcome into HTTP, in process: the status, the value, the problem with its Code;
 // a Faulted outcome goes on to the error middleware as the exception it carries.
-public sealed class AnswerTests : IAsyncLifetime
+public class AnswerTests : IAsyncLifetime
 {
     private TestHost? _host;
     private AsyncServiceScope _scope;
@@ -32,7 +32,7 @@ public sealed class AnswerTests : IAsyncLifetime
     public static TheoryData<OpStatus> RefusedStatuses => [OpStatus.Invalid, OpStatus.Failed];
 
     // A controller of the base, its Answer open to the tests, on the services of the application.
-    private sealed class ProbeController(IEntityService<Plain> service) : EntityController<Plain>(service)
+    private class ProbeController(IEntityService<Plain> service) : EntityController<Plain>(service)
     {
         public ActionResult Translate<TValue>(OpResult<TValue> result) => Answer(result);
     }

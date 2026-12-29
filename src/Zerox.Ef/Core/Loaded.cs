@@ -6,7 +6,7 @@ namespace Zerox.Ef.Core;
 /// What a load answers, written as DevExtreme's LoadResult (5.1.0): the rows — whole entities or the selected
 /// columns — or the groups, the counts asked (-1 when not asked), the summary when asked.
 /// </summary>
-public sealed class Loaded
+public class Loaded
 {
     /// <summary>
     /// The rows, or the <see cref="LoadGroup"/> of the first level; empty for a count or a summary alone.
@@ -38,7 +38,7 @@ public sealed class Loaded
 /// One group of a load, written as DevExtreme's Group (5.1.0): its key, the inner level's groups (null at the
 /// last level: a group never carries rows), how many rows, its sums.
 /// </summary>
-public sealed class LoadGroup
+public class LoadGroup
 {
     /// <summary>
     /// The value of the grouping field (or of its interval).

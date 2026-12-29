@@ -6,7 +6,7 @@ using Zerox.Ef.Db;
 
 namespace Zerox.Ef.Domain.Tests;
 
-public sealed class DistinctTextValuesTests : IAsyncLifetime
+public class DistinctTextValuesTests : IAsyncLifetime
 {
     // ["Quantity", "<=", 2]: the rows pear(1) and apple(2) of the seed.
     private static readonly IReadOnlyList<object?> FirstTwo = ["Quantity", "<=", 2];
@@ -212,7 +212,7 @@ public sealed class DistinctTextValuesTests : IAsyncLifetime
         DistinctTextValues.IsTextColumn<Item>("Secret").Should().BeFalse();
     }
 
-    private sealed class CommandCapture : DbCommandInterceptor
+    private class CommandCapture : DbCommandInterceptor
     {
         public List<string> Texts { get; } = [];
 

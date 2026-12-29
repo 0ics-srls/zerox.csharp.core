@@ -10,7 +10,7 @@ public interface ISeriesKeys<TKey>
 }
 
 // UTC time keys that never go back: the start time is read once, then the provider's timestamp moves them.
-public sealed class TimeKeys : ISeriesKeys<DateTime>
+public class TimeKeys : ISeriesKeys<DateTime>
 {
     private readonly TimeProvider _time;
     private readonly DateTime _start;
@@ -33,7 +33,7 @@ public sealed class TimeKeys : ISeriesKeys<DateTime>
 }
 
 // Counter keys start, start + 1, ...; distance in steps.
-public sealed class IndexKeys(long start = 0) : ISeriesKeys<long>
+public class IndexKeys(long start = 0) : ISeriesKeys<long>
 {
     private long _next = start;
 

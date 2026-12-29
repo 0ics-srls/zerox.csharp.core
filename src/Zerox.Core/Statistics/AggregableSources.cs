@@ -7,7 +7,7 @@ using Zerox.Core.Reflection;
 namespace Zerox.Core.Statistics;
 
 // Discovers the [Aggregable] properties of services, creates their series in the aggregator and samples them.
-public sealed class AggregableSources(SeriesAggregator aggregator, TimeProvider timeProvider, int capacity = 1000)
+public class AggregableSources(SeriesAggregator aggregator, TimeProvider timeProvider, int capacity = 1000)
 {
     private static readonly HashSet<Type> Numeric =
     [
@@ -75,12 +75,12 @@ public sealed class AggregableSources(SeriesAggregator aggregator, TimeProvider 
         return new(property.Name, attribute.Group, getter, series);
     }
 
-    private sealed record Probe(string Property, string? Group, FastProperty<object, double> Getter, DataSeries<DateTime, double> Series)
+    private record Probe(string Property, string? Group, FastProperty<object, double> Getter, DataSeries<DateTime, double> Series)
     {
         public void Sample(object owner) => Series.Add(Getter.Get(owner));
     }
 
-    private sealed class Source(IAggregableSource owner, Probe[] probes)
+    private class Source(IAggregableSource owner, Probe[] probes)
     {
         // The source being sampled on this thread: its own PropertyChanged raised by a getter is not sampled again.
         [ThreadStatic]

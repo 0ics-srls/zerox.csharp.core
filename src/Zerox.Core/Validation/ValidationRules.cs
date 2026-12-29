@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 namespace Zerox.Core.Validation;
 
 // The rules of a type.
-public sealed class ValidationRules<T> : Collection<ValidationRule<T>>
+public class ValidationRules<T> : Collection<ValidationRule<T>>
 {
     public void Add(string propertyName, object error, Func<T, bool> check) => Add(new ValidationRule<T>(propertyName, error, check));
 

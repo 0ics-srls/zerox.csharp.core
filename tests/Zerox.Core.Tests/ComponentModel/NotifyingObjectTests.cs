@@ -2,7 +2,7 @@ using Zerox.Core.ComponentModel;
 
 namespace Zerox.Core.Tests.ComponentModel;
 
-public sealed class NotifyingObjectTests
+public class NotifyingObjectTests
 {
     public class Sample : NotifyingObject
     {
@@ -21,7 +21,7 @@ public sealed class NotifyingObjectTests
         public void RaiseAll() => NotifyPropertyChanged(null);
     }
 
-    public sealed class Recording : Sample
+    public class Recording : Sample
     {
         public List<string?> Seen { get; } = [];
 

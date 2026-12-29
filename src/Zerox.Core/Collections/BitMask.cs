@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 namespace Zerox.Core.Collections;
 
 // A mask of any number of bits. Bits outside Size are never set, so the words compare as they are.
-public sealed class BitMask : IEquatable<BitMask>
+public class BitMask : IEquatable<BitMask>
 {
     private readonly ulong[] _words;
 

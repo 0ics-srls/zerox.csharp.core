@@ -5,7 +5,7 @@ using Zerox.Core.Messaging;
 
 namespace Zerox.Core.Tests.Messaging;
 
-public sealed class MessageChannelTests
+public class MessageChannelTests
 {
     internal enum MessageKind
     {
@@ -13,12 +13,12 @@ public sealed class MessageChannelTests
         Other,
     }
 
-    internal sealed class MsgDataStruct
+    internal class MsgDataStruct
     {
         public string Name = string.Empty;
     }
 
-    internal sealed class MsgData : PocoProxy<MsgDataStruct>
+    internal class MsgData : PocoProxy<MsgDataStruct>
     {
         public string Name
         {
@@ -27,7 +27,7 @@ public sealed class MessageChannelTests
         }
     }
 
-    internal sealed class MsgSource : IMessageSource<MessageKind>
+    internal class MsgSource : IMessageSource<MessageKind>
     {
         public HierId SourceId { get; } = HierId.Parse("SomeHierId/src");
 
@@ -37,7 +37,7 @@ public sealed class MessageChannelTests
             => Task.FromResult(new Message<MessageKind>(MessageKind.Name, SourceId, Data));
     }
 
-    internal sealed class MsgDestination : IMessageDestination<MessageKind>
+    internal class MsgDestination : IMessageDestination<MessageKind>
     {
         public HierId SourceId { get; } = HierId.Parse("SomeHierId/dest");
 

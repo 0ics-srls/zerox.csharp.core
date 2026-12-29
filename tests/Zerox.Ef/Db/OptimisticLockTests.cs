@@ -9,7 +9,7 @@ namespace Zerox.Ef.Db.Tests;
 
 // The row version is the database's: EF reads back what it generated, nothing of ours writes it. The lock
 // is proved on PostgreSQL; SQLite has no row version, and says so.
-public sealed class OptimisticLockTests : IAsyncLifetime
+public class OptimisticLockTests : IAsyncLifetime
 {
     private const string PostgresOnly = "SQLite has no row version: the lock is proved on PostgreSQL.";
     private const string SqliteOnly = "SQLite only.";

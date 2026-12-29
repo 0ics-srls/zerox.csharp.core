@@ -3,7 +3,7 @@ using Zerox.Core.Statistics;
 
 namespace Zerox.Core.Tests.Statistics;
 
-public sealed class CounterWideningTests
+public class CounterWideningTests
 {
     [Fact]
     public void TestLongSeriesWithShortInputSeries()

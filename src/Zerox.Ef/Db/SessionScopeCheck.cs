@@ -7,7 +7,7 @@ namespace Zerox.Ef.Db;
 // massive operation's transaction is still open. Both are closed first (nothing is left open behind),
 // then the mistake is said where it was made instead of being lost. Cheap to resolve: it creates no context,
 // it watches the one a repository asked for.
-internal sealed class SessionScopeCheck : IAsyncDisposable
+internal class SessionScopeCheck : IAsyncDisposable
 {
     private IDbContext? _db;
 

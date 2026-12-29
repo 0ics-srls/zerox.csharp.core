@@ -8,7 +8,7 @@ namespace Zerox.Ef.Core;
 /// The server still decides what a client does not (no synchronous road, grouping and projection by the
 /// provider, the page limit): the members it forces are overridden before the load runs.
 /// </summary>
-public sealed class LoadOptions
+public class LoadOptions
 {
     /// <summary>
     /// Count the rows that match the filter (totalCount).
@@ -125,7 +125,7 @@ public sealed class LoadOptions
 /// <summary>
 /// One level of the order of the rows.
 /// </summary>
-public sealed class SortingInfo
+public class SortingInfo
 {
     /// <summary>
     /// The field (a navigation's with a dot).
@@ -141,7 +141,7 @@ public sealed class SortingInfo
 /// <summary>
 /// One grouping level.
 /// </summary>
-public sealed class GroupingInfo
+public class GroupingInfo
 {
     /// <summary>
     /// The field (a navigation's with a dot).
@@ -169,7 +169,7 @@ public sealed class GroupingInfo
 /// <summary>
 /// One sum, total or per group.
 /// </summary>
-public sealed class SummaryInfo
+public class SummaryInfo
 {
     /// <summary>
     /// The field.

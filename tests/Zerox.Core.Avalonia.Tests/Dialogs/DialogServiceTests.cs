@@ -5,9 +5,9 @@ using Zerox.Core.Avalonia.Dialogs;
 
 namespace Zerox.Core.Avalonia.Tests.Dialogs;
 
-public sealed class DialogServiceTests
+public class DialogServiceTests
 {
-    private sealed class Opening
+    private class Opening
     {
         public MessageWindow? Window { get; set; }
 

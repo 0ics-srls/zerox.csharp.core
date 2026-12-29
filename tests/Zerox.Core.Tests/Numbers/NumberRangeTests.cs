@@ -4,7 +4,7 @@ using Zerox.Core.Numbers;
 
 namespace Zerox.Core.Tests.Numbers;
 
-public sealed class NumberRangeTests
+public class NumberRangeTests
 {
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
 

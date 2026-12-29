@@ -3,7 +3,7 @@ using Zerox.Core.Cancellation;
 
 namespace Zerox.Core.Tests.Cancellation;
 
-public sealed class CancellationScopeTests
+public class CancellationScopeTests
 {
     private readonly FakeTimeProvider _time = new();
 

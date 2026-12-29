@@ -5,7 +5,7 @@ using Zerox.Ef.Core;
 namespace Zerox.Ef.Db;
 
 // The port, written once: it decides nothing and forwards to the context.
-internal sealed class Repository<T> : IRepository<T> where T : class, IEntity
+internal class Repository<T> : IRepository<T> where T : class, IEntity
 {
     private readonly IDbContext _db;
 

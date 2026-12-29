@@ -8,7 +8,7 @@ using Zerox.Ef.Tests;
 namespace Zerox.Ef.Api.Tests.Sample;
 
 // End to end over HTTP on the example application: every action of EntityController<T>.
-public sealed class EntityControllerApiTests : IAsyncLifetime
+public class EntityControllerApiTests : IAsyncLifetime
 {
     private SampleApp? _app;
 

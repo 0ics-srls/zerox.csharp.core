@@ -5,7 +5,7 @@ namespace Zerox.Core.Concurrency;
 // One job at a time, each to its end with its awaits; the caller gets its own job's result.
 // The consumer starts when a job arrives and ends when the queue is empty (no thread of its own).
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Naming", "CA1711:Identifiers should not have incorrect suffix", Justification = "The name of the mechanism in assetforge specification §3.7")]
-public sealed class OwnerQueue : IDisposable, IAsyncDisposable
+public class OwnerQueue : IDisposable, IAsyncDisposable
 {
     private static readonly AsyncLocal<OwnerQueue?> Running = new();
 
@@ -125,7 +125,7 @@ public sealed class OwnerQueue : IDisposable, IAsyncDisposable
         public abstract void Cancel();
     }
 
-    private sealed class Job<T>(Func<CancellationToken, Task<T>> body) : Job
+    private class Job<T>(Func<CancellationToken, Task<T>> body) : Job
     {
         private readonly TaskCompletionSource<T> _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 

@@ -10,7 +10,7 @@ namespace Zerox.Ef.Api.Tests.Sample;
 
 // The example end to end over HTTP: merge (unit of work), close before a date (massive operation),
 // rename (one field at the version the client read) — and the whole lifecycle in one go.
-public sealed class SampleApiTests : IAsyncLifetime
+public class SampleApiTests : IAsyncLifetime
 {
     private const int Acme = 1;
     private const int Bolt = 2;

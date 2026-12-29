@@ -3,7 +3,7 @@ using Zerox.Core.Identity;
 namespace Zerox.Core.Messaging;
 
 // A message between two nodes; two messages are the same message only when their Id is the same.
-public sealed class Message<TKind>(TKind kind, HierId sourceId, object? data = null, string info = "") : IEquatable<Message<TKind>>
+public class Message<TKind>(TKind kind, HierId sourceId, object? data = null, string info = "") : IEquatable<Message<TKind>>
     where TKind : struct, Enum
 {
     public Guid Id { get; } = Guid.NewGuid();

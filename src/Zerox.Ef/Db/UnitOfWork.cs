@@ -4,7 +4,7 @@ namespace Zerox.Ef.Db;
 
 // The handle of a boundary: forwards to the session, which owns the state. It must be an object of
 // its own: the context's DisposeAsync is the context's.
-internal sealed class UnitOfWork(DbSession session, IDbContext db, bool slave) : IUnitOfWork
+internal class UnitOfWork(DbSession session, IDbContext db, bool slave) : IUnitOfWork
 {
     private bool _closed;
 

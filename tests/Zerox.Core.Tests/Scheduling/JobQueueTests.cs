@@ -2,7 +2,7 @@ using Zerox.Core.Scheduling;
 
 namespace Zerox.Core.Tests.Scheduling;
 
-public sealed class JobQueueTests
+public class JobQueueTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
@@ -216,7 +216,7 @@ public sealed class JobQueueTests
     }
 
     // Another thread suspends the job right after the ring looked at its state: the worst moment of that race, made certain.
-    private sealed class SuspendedAfterTheLook(IJob inner) : IJob
+    private class SuspendedAfterTheLook(IJob inner) : IJob
     {
         public string Name => inner.Name;
 

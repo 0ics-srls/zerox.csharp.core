@@ -3,7 +3,7 @@ using Zerox.Core.Concurrency;
 
 namespace Zerox.Core.Tests.Concurrency;
 
-public sealed class DetachedWorkTests
+public class DetachedWorkTests
 {
     private const string Words = "The sample work";
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(5);

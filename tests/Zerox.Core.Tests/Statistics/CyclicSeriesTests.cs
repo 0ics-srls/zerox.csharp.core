@@ -2,7 +2,7 @@ using Zerox.Core.Statistics;
 
 namespace Zerox.Core.Tests.Statistics;
 
-public sealed class CyclicSeriesTests
+public class CyclicSeriesTests
 {
     [Fact]
     public void CyclicSeries()

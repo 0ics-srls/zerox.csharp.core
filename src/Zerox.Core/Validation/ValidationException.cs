@@ -1,7 +1,7 @@
 namespace Zerox.Core.Validation;
 
 // Validation errors that reach a caller as an exception.
-public sealed class ValidationException : Exception
+public class ValidationException : Exception
 {
     public ValidationException()
     {

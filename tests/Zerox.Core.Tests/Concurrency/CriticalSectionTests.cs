@@ -2,10 +2,10 @@ using Zerox.Core.Concurrency;
 
 namespace Zerox.Core.Tests.Concurrency;
 
-public sealed class CriticalSectionTests
+public class CriticalSectionTests
 {
     // Counts an optimistic check around a pause: without mutual exclusion another worker gets in between.
-    private sealed class Counters
+    private class Counters
     {
         private readonly Random _random = new(7);
         public int OptimisticLock;

@@ -5,7 +5,7 @@ namespace Zerox.Core.Avalonia.ComponentModel;
 
 // One timer per (clock, interval), shared by every container with that interval: a tick flushes, on the
 // UI thread, the containers that asked since the previous tick. Pumps live as long as the process.
-internal sealed class ThrottlePump
+internal class ThrottlePump
 {
     private static readonly Dictionary<(TimeProvider, TimeSpan), ThrottlePump> Pumps = [];
     private readonly ConcurrentQueue<Action> _waiting = new();   // the flush of each container that asked

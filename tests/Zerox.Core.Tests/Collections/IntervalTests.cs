@@ -2,7 +2,7 @@ using Zerox.Core.Collections;
 
 namespace Zerox.Core.Tests.Collections;
 
-public sealed class IntervalTests
+public class IntervalTests
 {
     [Fact]
     public void Should_BuildTheWindow_WhenUsingTheFactories()

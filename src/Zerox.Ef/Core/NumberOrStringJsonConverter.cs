@@ -6,7 +6,7 @@ namespace Zerox.Ef.Core;
 
 // A text a client may send as a JSON number too, read as its digits: a group interval is "month" or 10, as
 // DevExtreme reads it (its own converter is internal, and Core references no package).
-internal sealed class NumberOrStringJsonConverter : JsonConverter<string?>
+internal class NumberOrStringJsonConverter : JsonConverter<string?>
 {
     public override string? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => reader.TokenType switch
     {

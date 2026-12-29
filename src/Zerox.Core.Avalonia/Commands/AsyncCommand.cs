@@ -6,7 +6,7 @@ using Zerox.Core.Cancellation;
 namespace Zerox.Core.Avalonia.Commands;
 
 // An async command: one run at a time, observed by Execution, cancellable, with an optional timeout.
-public sealed class AsyncCommand<T> : ICommandWithInfo
+public class AsyncCommand<T> : ICommandWithInfo
 {
     private readonly Func<T?, CancellationScope, Task> _execute;
     private readonly Terminator _terminator;

@@ -2,7 +2,7 @@ namespace Zerox.Core.Statistics;
 
 // Marks a numeric property of an IAggregableSource as a series the system creates and feeds.
 [AttributeUsage(AttributeTargets.Property, Inherited = true)]
-public sealed class AggregableAttribute : Attribute
+public class AggregableAttribute : Attribute
 {
     // The series name part; the property name when null.
     public string? Name { get; set; }

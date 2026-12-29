@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 namespace Zerox.Ef.Tests;
 
 // Records the level and message of every log entry.
-public sealed class LogCapture : ILoggerProvider
+public class LogCapture : ILoggerProvider
 {
     public ConcurrentQueue<(LogLevel Level, string Category, string Message)> Entries { get; } = new();
 
@@ -14,7 +14,7 @@ public sealed class LogCapture : ILoggerProvider
     {
     }
 
-    private sealed class Logger(LogCapture capture, string category) : ILogger
+    private class Logger(LogCapture capture, string category) : ILogger
     {
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
 

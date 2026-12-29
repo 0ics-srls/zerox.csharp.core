@@ -7,7 +7,7 @@ namespace Zerox.Ef.Domain.Tests;
 
 // The operations of an entity as results: every outcome a status, never an exception. A conflict needs a row
 // version, so those tests run on PostgreSQL.
-public sealed class EntityServiceTests : IAsyncLifetime
+public class EntityServiceTests : IAsyncLifetime
 {
     private const string PostgresOnly = "SQLite has no row version: the lock is proved on PostgreSQL.";
 
@@ -34,7 +34,7 @@ public sealed class EntityServiceTests : IAsyncLifetime
     public async ValueTask DisposeAsync() => await Db.DisposeAsync();
 
     // A derived service: its page limit, and RunAsync open to the tests.
-    private sealed class Probe(IRepository<Item> repository, int maxTake = Search.DefaultMaxTake) : EntityService<Item>(repository)
+    private class Probe(IRepository<Item> repository, int maxTake = Search.DefaultMaxTake) : EntityService<Item>(repository)
     {
         protected override int MaxTake => maxTake;
 
@@ -45,7 +45,7 @@ public sealed class EntityServiceTests : IAsyncLifetime
     }
 
     // A derived service with its own view of the rows.
-    private sealed class SmallOnes(IRepository<Item> repository) : EntityService<Item>(repository)
+    private class SmallOnes(IRepository<Item> repository) : EntityService<Item>(repository)
     {
         protected override IQueryable<Item> SearchSource() => Repository.Query().Where(i => i.Quantity <= 3);
     }

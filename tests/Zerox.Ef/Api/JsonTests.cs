@@ -11,9 +11,9 @@ public enum Shade
     Dark,
 }
 
-public sealed record Dated(int Id, DateOnly CreatedOn, DateOnly? ClosedOn, Shade Shade);
+public record Dated(int Id, DateOnly CreatedOn, DateOnly? ClosedOn, Shade Shade);
 
-public sealed class JsonTests : IAsyncLifetime
+public class JsonTests : IAsyncLifetime
 {
     private TestHost? _host;
 

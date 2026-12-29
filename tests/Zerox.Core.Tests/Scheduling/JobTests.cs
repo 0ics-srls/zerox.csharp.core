@@ -3,7 +3,7 @@ using Zerox.Core.Scheduling;
 
 namespace Zerox.Core.Tests.Scheduling;
 
-public sealed class JobTests
+public class JobTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 

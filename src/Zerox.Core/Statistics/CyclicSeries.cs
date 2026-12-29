@@ -6,7 +6,7 @@ namespace Zerox.Core.Statistics;
 
 // A moving window of the last `size` values: sum and mean of the window, the extremes the mean
 // has reached (MinMean, MaxMean), the extremes of the values now in the window (Min, Max).
-public sealed class CyclicSeries<TValue> : IValueSeries<TValue>
+public class CyclicSeries<TValue> : IValueSeries<TValue>
     where TValue : struct, INumber<TValue>
 {
     private readonly Lock _lock = new();

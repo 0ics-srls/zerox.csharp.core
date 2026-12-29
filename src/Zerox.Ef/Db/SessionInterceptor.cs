@@ -6,7 +6,7 @@ namespace Zerox.Ef.Db;
 // The rules applied to a context configured with UseZeroxSession(): on every save, and on every road
 // to the database — only the async ones are open. ONE instance for every context: identical options in
 // every scope, so EF does not build a service provider per scope.
-internal sealed class SessionInterceptor : SaveChangesInterceptor, IDbCommandInterceptor, IDbConnectionInterceptor, IDbTransactionInterceptor
+internal class SessionInterceptor : SaveChangesInterceptor, IDbCommandInterceptor, IDbConnectionInterceptor, IDbTransactionInterceptor
 {
     internal static readonly SessionInterceptor Instance = new();
 

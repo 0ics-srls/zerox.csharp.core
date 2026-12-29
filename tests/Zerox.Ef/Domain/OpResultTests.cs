@@ -3,7 +3,7 @@ using Zerox.Ef.Core;
 namespace Zerox.Ef.Domain.Tests;
 
 // The outcome of an operation: a status, the value, the reason, the exception when one happened.
-public sealed class OpResultTests
+public class OpResultTests
 {
     public static TheoryData<OpStatus> WithReason => [OpStatus.Conflict, OpStatus.Invalid, OpStatus.Failed];
 

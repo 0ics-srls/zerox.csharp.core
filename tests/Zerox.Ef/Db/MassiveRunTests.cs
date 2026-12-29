@@ -7,7 +7,7 @@ namespace Zerox.Ef.Db.Tests;
 
 // RunMassiveAsync: the exclusive mode inside the provider's execution strategy, so it works whether or not the provider
 // retries (PostgreSQL's EnableRetryOnFailure refuses a transaction opened outside the strategy).
-public sealed class MassiveRunTests : IAsyncLifetime
+public class MassiveRunTests : IAsyncLifetime
 {
     private const string Seeded = "seeded";
     private const string Edited = "edited";
@@ -153,17 +153,17 @@ public sealed class MassiveRunTests : IAsyncLifetime
         await open.Should().ThrowAsync<InvalidOperationException>().WithMessage("*RunMassiveAsync*");
     }
 
-    private sealed class TransientFailureException : Exception;
+    private class TransientFailureException : Exception;
 
     // A provider that retries, as PostgreSQL's EnableRetryOnFailure: a transaction opened outside the strategy is refused.
-    private sealed class RetryingStrategy(ExecutionStrategyDependencies dependencies) : ExecutionStrategy(dependencies, maxRetryCount: 3, TimeSpan.FromMilliseconds(1))
+    private class RetryingStrategy(ExecutionStrategyDependencies dependencies) : ExecutionStrategy(dependencies, maxRetryCount: 3, TimeSpan.FromMilliseconds(1))
     {
         protected override bool ShouldRetryOn(Exception exception) => exception is TransientFailureException;
 
         protected override TimeSpan? GetNextDelay(Exception lastException) => base.GetNextDelay(lastException) is null ? null : TimeSpan.Zero;
     }
 
-    private sealed class RetryingStrategyFactory(ExecutionStrategyDependencies dependencies) : IExecutionStrategyFactory
+    private class RetryingStrategyFactory(ExecutionStrategyDependencies dependencies) : IExecutionStrategyFactory
     {
         public IExecutionStrategy Create() => new RetryingStrategy(dependencies);
     }

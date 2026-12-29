@@ -9,7 +9,7 @@ using Zerox.Ef.Tests;
 
 namespace Zerox.Ef.Api.Tests;
 
-public sealed class ErrorHandlingTests : IAsyncLifetime
+public class ErrorHandlingTests : IAsyncLifetime
 {
     private TestHost? _host;
 

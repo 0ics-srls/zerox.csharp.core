@@ -15,7 +15,7 @@ public enum ItemKind
     Large,
 }
 
-public sealed class Box : IEntity
+public class Box : IEntity
 {
     public int Id { get; set; }
 
@@ -26,7 +26,7 @@ public sealed class Box : IEntity
     public List<Item> Items { get; set; } = [];
 }
 
-public sealed class Item : IEntity
+public class Item : IEntity
 {
     public int Id { get; set; }
 
@@ -62,7 +62,7 @@ public sealed class Item : IEntity
 }
 
 // The types an entity of the tests does not have (a Guid, a double, a long).
-public sealed class Sample
+public class Sample
 {
     public Guid Code { get; set; }
 
@@ -71,7 +71,7 @@ public sealed class Sample
     public long Counter { get; set; }
 }
 
-public sealed class Memo : IEntity
+public class Memo : IEntity
 {
     public int Id { get; set; }
 
@@ -85,7 +85,7 @@ public sealed class Memo : IEntity
     public uint Version { get; set; }
 }
 
-public sealed class TestDbContext(DbContextOptions<TestDbContext> options) : DbContext(options), IDbContext
+public class TestDbContext(DbContextOptions<TestDbContext> options) : DbContext(options), IDbContext
 {
     public DbSet<Item> Items => Set<Item>();
 
@@ -97,7 +97,7 @@ public sealed class TestDbContext(DbContextOptions<TestDbContext> options) : DbC
 }
 
 // One database per test class (TestDatabase: Sqlite in memory, or PostgreSQL).
-public sealed class TestDb : IAsyncDisposable
+public class TestDb : IAsyncDisposable
 {
     private readonly TestDatabase _database;
     private ServiceProvider? _provider;

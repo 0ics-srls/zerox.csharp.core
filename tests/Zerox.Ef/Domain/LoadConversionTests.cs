@@ -13,7 +13,7 @@ using DxSummary = DevExtreme.AspNet.Data.SummaryInfo;
 namespace Zerox.Ef.Domain.Tests;
 
 // The own load types of Zerox.Ef.Core and DevExtreme's: every member crosses, the groups come back as LoadGroup.
-public sealed class LoadConversionTests : IAsyncLifetime
+public class LoadConversionTests : IAsyncLifetime
 {
     private TestDb? _database;
 

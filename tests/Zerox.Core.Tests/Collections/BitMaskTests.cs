@@ -3,7 +3,7 @@ using Zerox.Core.Collections;
 
 namespace Zerox.Core.Tests.Collections;
 
-public sealed class BitMaskTests
+public class BitMaskTests
 {
     private readonly BitMask _a = Mask(100, 10, 20, 30, 40, 50);
     private readonly BitMask _b = Mask(100, 10, 30, 50, 70, 90);

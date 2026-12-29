@@ -7,9 +7,9 @@ using Zerox.Core.ComponentModel;
 
 namespace Zerox.Core.Avalonia.Tests.ComponentModel;
 
-public sealed class PropertyContainerTests
+public class PropertyContainerTests
 {
-    public sealed class Plain : NotifyingObject
+    public class Plain : NotifyingObject
     {
         private string _value = "";
 
@@ -20,7 +20,7 @@ public sealed class PropertyContainerTests
         }
     }
 
-    public sealed class Sample(TimeProvider? time = null) : PropertyContainer(time)
+    public class Sample(TimeProvider? time = null) : PropertyContainer(time)
     {
         private string _name = "";
         private Sample? _childProp;
@@ -45,7 +45,7 @@ public sealed class PropertyContainerTests
         }
     }
 
-    private sealed record Seen(string? Name, bool OnUi);
+    private record Seen(string? Name, bool OnUi);
 
     private static bool OnUi => SynchronizationContext.Current is AvaloniaSynchronizationContext;
 

@@ -7,7 +7,7 @@ using Zerox.Ef.Tests;
 
 namespace Zerox.Ef.Db.Tests;
 
-public sealed class Item : IEntity
+public class Item : IEntity
 {
     public int Id { get; set; }
 
@@ -20,7 +20,7 @@ public sealed class Item : IEntity
     public Box? Box { get; set; }
 }
 
-public sealed class Box : IEntity
+public class Box : IEntity
 {
     public int Id { get; set; }
 
@@ -30,7 +30,7 @@ public sealed class Box : IEntity
 }
 
 // The row version is the database's: EF's [Timestamp] on a uint (PostgreSQL: the system column xmin).
-public sealed class Locked : IEntity
+public class Locked : IEntity
 {
     public int Id { get; set; }
 
@@ -41,7 +41,7 @@ public sealed class Locked : IEntity
 }
 
 // A row version of a type PostgreSQL cannot generate: refused there.
-public sealed class Wide : IEntity
+public class Wide : IEntity
 {
     public int Id { get; set; }
 
@@ -50,7 +50,7 @@ public sealed class Wide : IEntity
 }
 
 // A row version that is not a number: refused everywhere.
-public sealed class Blob : IEntity
+public class Blob : IEntity
 {
     public int Id { get; set; }
 
@@ -58,7 +58,7 @@ public sealed class Blob : IEntity
     public byte[] Version { get; set; } = [];
 }
 
-public sealed class TestDbContext(DbContextOptions<TestDbContext> options) : DbContext(options), IDbContext
+public class TestDbContext(DbContextOptions<TestDbContext> options) : DbContext(options), IDbContext
 {
     public DbSet<Item> Items => Set<Item>();
 
@@ -75,21 +75,21 @@ public sealed class TestDbContext(DbContextOptions<TestDbContext> options) : DbC
 
 // Model-only contexts: building their model is the test. EF builds a model once per context type, so a
 // test that watches the building has a type of its own (RowVersionDbContext: only the warning tests).
-public sealed class RowVersionDbContext(DbContextOptions<RowVersionDbContext> options) : DbContext(options)
+public class RowVersionDbContext(DbContextOptions<RowVersionDbContext> options) : DbContext(options)
 {
     public DbSet<Locked> Locked => Set<Locked>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) => modelBuilder.ApplyOptimisticLock(Database);
 }
 
-public sealed class WideDbContext(DbContextOptions<WideDbContext> options) : DbContext(options)
+public class WideDbContext(DbContextOptions<WideDbContext> options) : DbContext(options)
 {
     public DbSet<Wide> Wides => Set<Wide>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) => modelBuilder.ApplyOptimisticLock(Database);
 }
 
-public sealed class BlobDbContext(DbContextOptions<BlobDbContext> options) : DbContext(options)
+public class BlobDbContext(DbContextOptions<BlobDbContext> options) : DbContext(options)
 {
     public DbSet<Blob> Blobs => Set<Blob>();
 
@@ -97,7 +97,7 @@ public sealed class BlobDbContext(DbContextOptions<BlobDbContext> options) : DbC
 }
 
 // One database per test class (TestDatabase: Sqlite in memory, or PostgreSQL).
-public sealed class TestDb : IAsyncDisposable
+public class TestDb : IAsyncDisposable
 {
     private readonly TestDatabase _database;
     private ServiceProvider? _provider;

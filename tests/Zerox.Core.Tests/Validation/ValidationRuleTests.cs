@@ -2,9 +2,9 @@ using Zerox.Core.Validation;
 
 namespace Zerox.Core.Tests.Validation;
 
-public sealed class ValidationRuleTests
+public class ValidationRuleTests
 {
-    public sealed record Subject(string A, string B);
+    public record Subject(string A, string B);
 
     [Fact]
     public void Should_ReturnTheErrorOrNull_WhenARuleIsApplied()

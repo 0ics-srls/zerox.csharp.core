@@ -5,4 +5,4 @@ namespace Zerox.Ef.Core;
 /// </summary>
 /// <param name="Value">The value, never empty.</param>
 /// <param name="Count">How many rows have it.</param>
-public sealed record TextValue(string Value, int Count);
+public record TextValue(string Value, int Count);

@@ -10,7 +10,7 @@ namespace Zerox.Ef.Api.Tests;
 
 // A controller that is not the controller of an entity answers an outcome with the same translation: it
 // derives from ResultController and gets Answer, and nothing else — no action, no route, no service.
-public sealed class ResultControllerTests : IAsyncLifetime
+public class ResultControllerTests : IAsyncLifetime
 {
     private TestHost? _host;
     private AsyncServiceScope _scope;
@@ -41,7 +41,7 @@ public sealed class ResultControllerTests : IAsyncLifetime
     };
 
     // A controller with no entity and no service: only the translation, open to the tests.
-    private sealed class ProbeController : ResultController
+    private class ProbeController : ResultController
     {
         public ActionResult Translate<TValue>(OpResult<TValue> result) => Answer(result);
     }

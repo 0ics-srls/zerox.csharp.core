@@ -2,4 +2,11 @@
 
 # Active task progress only
 
-(no active task)
+[18-fixing-sealed-and-bugs] (7 blocks)
+✓01-open-classes::`sealed` gone from src+tests+README (242),CLAUDE.md+j-settings no longer ask for it;4 tests on derived classes;fast run 861✓,28 PostgreSQL-only skipped
+?02-detached-null-failures
+?03-own-repository
+?04-service-override-points
+?05-own-http-answers
+?06-own-openapi
+?07-own-message-window

@@ -47,7 +47,7 @@ public static class ZeroxOpenApi
 
     // Every controller action is named {Controller}_{Action} (Customers_Load, Customers_GetById): the
     // generated client calls its methods by that name, and the name is unique in the document.
-    private sealed class OperationNames : IOpenApiOperationTransformer
+    private class OperationNames : IOpenApiOperationTransformer
     {
         public Task TransformAsync(OpenApiOperation operation, OpenApiOperationTransformerContext context, CancellationToken cancellationToken)
         {
@@ -63,7 +63,7 @@ public static class ZeroxOpenApi
     // Version. Declared here and not with attributes: an attribute on the base would hide the success
     // answer the platform infers for every action of a project. An error a project's action declares is
     // documented as the same ProblemDetails.
-    private sealed class Responses : IOpenApiOperationTransformer
+    private class Responses : IOpenApiOperationTransformer
     {
         private const string ProblemMediaType = "application/problem+json";
 
@@ -141,7 +141,7 @@ public static class ZeroxOpenApi
     // The load of EntityController<T> answers Loaded, whose data the platform cannot
     // type: the response is documented as LoadResultOf<T>, data being the rows of T (whole, or the fields
     // Select asks) or the groups, which carry keys, counts and sums and never rows.
-    private sealed class LoadResults : IOpenApiOperationTransformer
+    private class LoadResults : IOpenApiOperationTransformer
     {
         public async Task TransformAsync(OpenApiOperation operation, OpenApiOperationTransformerContext context, CancellationToken cancellationToken)
         {
@@ -196,7 +196,7 @@ public static class ZeroxOpenApi
 
     // A DateOnly travels through the converter of ZeroxJson, which the platform cannot read: without this
     // the schema has a format and no type, and a generated client sees an unknown value.
-    private sealed class Days : IOpenApiSchemaTransformer
+    private class Days : IOpenApiSchemaTransformer
     {
         public Task TransformAsync(OpenApiSchema schema, OpenApiSchemaTransformerContext context, CancellationToken cancellationToken)
         {
@@ -211,7 +211,7 @@ public static class ZeroxOpenApi
 
     // Loaded, the declared type of every load, stays in the document only while a response
     // still uses it: its data has no type, and a generated client would carry it as unknown.
-    private sealed class UnusedLoadResult : IOpenApiDocumentTransformer
+    private class UnusedLoadResult : IOpenApiDocumentTransformer
     {
         public Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context, CancellationToken cancellationToken)
         {
@@ -229,7 +229,7 @@ public static class ZeroxOpenApi
     // The texts of the document break lines with LF, whatever machine built it: the compiler writes the XML
     // documentation the summaries come from with that machine's line endings, and a contract that changes
     // with the build machine regenerates every client for nothing. Last, after every other transformer.
-    private sealed class LineBreaks : IOpenApiDocumentTransformer
+    private class LineBreaks : IOpenApiDocumentTransformer
     {
         public Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context, CancellationToken cancellationToken)
         {
@@ -237,7 +237,7 @@ public static class ZeroxOpenApi
             return Task.CompletedTask;
         }
 
-        private sealed class Texts : OpenApiVisitorBase
+        private class Texts : OpenApiVisitorBase
         {
             public override void Visit(OpenApiInfo info) => info.Description = Lf(info.Description);
 

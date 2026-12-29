@@ -4,7 +4,7 @@ namespace Zerox.Core.Identity;
 
 // An id made of parts: P1/P2/P3. Immutable: every operation returns a new id.
 // Compare with null through "is null": with two == operators (id and string) "== null" is ambiguous.
-public sealed class HierId : IEquatable<HierId>
+public class HierId : IEquatable<HierId>
 {
     public const char DefaultSeparator = '/';
 

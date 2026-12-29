@@ -1,6 +1,6 @@
 namespace Zerox.Core.Scheduling;
 
-public sealed class Job : JobBase
+public class Job : JobBase
 {
     private readonly Func<CancellationToken, Task> _action;
 

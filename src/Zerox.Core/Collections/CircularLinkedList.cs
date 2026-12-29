@@ -3,7 +3,7 @@ using System.Collections;
 namespace Zerox.Core.Collections;
 
 // Unique items in insertion order; Next() walks round and round. Add, Remove and Contains are O(1).
-public sealed class CircularLinkedList<T> : IEnumerable<T>
+public class CircularLinkedList<T> : IEnumerable<T>
     where T : class
 {
     private readonly Dictionary<T, Node> _index = [];
@@ -94,7 +94,7 @@ public sealed class CircularLinkedList<T> : IEnumerable<T>
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
     // A node is born linked to itself: in the ring every node has a previous and a next.
-    private sealed class Node
+    private class Node
     {
         public Node(T value)
         {

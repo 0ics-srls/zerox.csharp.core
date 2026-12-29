@@ -6,7 +6,7 @@ using Zerox.Core.Validation;
 
 namespace Zerox.Core.Tests.Validation;
 
-public sealed class ValidatorTests
+public class ValidatorTests
 {
     // The old dialog model: it holds a validator, forwards INotifyDataErrorInfo and re-validates a changed property.
     public class TestModel : NotifyingObject, INotifyDataErrorInfo
@@ -59,9 +59,9 @@ public sealed class ValidatorTests
         }
     }
 
-    public sealed class TestModelNoRules() : TestModel(new ValidationRules<TestModel>());
+    public class TestModelNoRules() : TestModel(new ValidationRules<TestModel>());
 
-    public sealed class Child : IValidatable
+    public class Child : IValidatable
     {
         private readonly List<object> _errors = [];
 
@@ -83,14 +83,14 @@ public sealed class ValidatorTests
         public IReadOnlyList<object> GetAllErrors() => [.. _errors];
     }
 
-    public sealed class Parent
+    public class Parent
     {
         public Child One { get; set; } = new();
 
         public List<Child> Many { get; } = [new(), new()];
     }
 
-    public sealed class Pair
+    public class Pair
     {
         public string A { get; set; } = "";
 

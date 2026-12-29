@@ -8,7 +8,7 @@ using Zerox.Ef.Core;
 namespace Zerox.Ef.Api.Tests.Sample;
 
 // The example of a massive operation at the service level: many rows updated without loading them.
-public sealed class OrderServiceTests : IAsyncLifetime
+public class OrderServiceTests : IAsyncLifetime
 {
     private static readonly DateOnly Cut = new(2026, 1, 11);
 

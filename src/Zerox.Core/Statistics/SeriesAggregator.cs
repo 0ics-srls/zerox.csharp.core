@@ -4,7 +4,7 @@ using Zerox.Core.Identity;
 namespace Zerox.Core.Statistics;
 
 // The registry of series by name, by id, by group.
-public sealed class SeriesAggregator
+public class SeriesAggregator
 {
     private readonly ConcurrentDictionary<string, ISeries> _series = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, SeriesGroup> _groups = new(StringComparer.Ordinal);

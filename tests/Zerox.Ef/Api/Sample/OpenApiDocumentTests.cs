@@ -6,7 +6,7 @@ namespace Zerox.Ef.Api.Tests.Sample;
 
 // The contract of the example application: the OpenAPI document it serves, kept in the repository as
 // openapi/Sample.json (the TypeScript client is generated from that file), and the Scalar UI on it.
-public sealed class OpenApiDocumentTests : IAsyncLifetime
+public class OpenApiDocumentTests : IAsyncLifetime
 {
     private SampleApp? _app;
 

@@ -1,6 +1,6 @@
 namespace Zerox.Ef.Domain.Tests;
 
-public sealed class StaleVersionExceptionTests
+public class StaleVersionExceptionTests
 {
     [Fact]
     public void Should_CarryTheReason_WhenAStaleVersionIsThrown()

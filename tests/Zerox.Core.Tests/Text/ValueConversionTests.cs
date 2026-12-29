@@ -3,7 +3,7 @@ using Zerox.Core.Text;
 
 namespace Zerox.Core.Tests.Text;
 
-public sealed class ValueConversionTests
+public class ValueConversionTests
 {
     public enum SomeKind
     {

@@ -4,7 +4,7 @@ using CBElement = System.Collections.Generic.KeyValuePair<int, double>;
 
 namespace Zerox.Core.Tests.Collections;
 
-public sealed class CircularBufferTests
+public class CircularBufferTests
 {
     private static readonly IComparer<CBElement> ByKey = KeyComparer.For<int, double>();
 

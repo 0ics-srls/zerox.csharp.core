@@ -24,7 +24,7 @@
 
 ## Linting
 @lint-astgrep: ast-grep scan --globs '!externals/**' --globs '!**/Migrations/**' --globs '!**/*.Designer.cs' --globs '!**/*.g.cs' --globs '!**/*.g.i.cs' --globs '!**/*.generated.cs' --globs '!**/*.feature.cs' --off=no-sealed-class
-@closed-classes: allowed — the whole repository: `internal sealed` by default, `public` is a decision (CLAUDE.md, Rules)
+@closed-classes: allowed
 @lint-backend: dotnet build zerox.csharp.core.slnx -warnaserror
 @lint-scripts: git ls-files -z '*.sh' | xargs -0 -r shellcheck --severity=warning
 

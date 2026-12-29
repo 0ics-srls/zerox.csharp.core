@@ -8,7 +8,7 @@ namespace Zerox.Ef.Tests;
 // default (alive while its connection is open); a fresh PostgreSQL database, dropped at the end, when
 // ZEROX_EF_TEST_POSTGRES holds the connection string of a server (tools/test-postgres.sh starts one in
 // Docker and runs the Ef tests on it).
-public sealed class TestDatabase : IAsyncDisposable
+public class TestDatabase : IAsyncDisposable
 {
     private const string PostgresServer = "ZEROX_EF_TEST_POSTGRES";
 

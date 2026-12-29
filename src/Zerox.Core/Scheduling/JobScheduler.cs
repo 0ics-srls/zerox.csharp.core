@@ -3,7 +3,7 @@ using System.Threading.Channels;
 namespace Zerox.Core.Scheduling;
 
 // Main ring (main jobs + slow queue + custom queues) and priority ring; a tick runs one element of each.
-public sealed class JobScheduler
+public class JobScheduler
 {
     public const string MainQueue = "MainQueue";
     public const string SlowQueue = "SlowQueue";

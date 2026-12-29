@@ -4,7 +4,7 @@ using Zerox.Ef.Core;
 
 namespace Zerox.Ef.Db.Tests;
 
-public sealed class MassiveOpTests : IAsyncLifetime
+public class MassiveOpTests : IAsyncLifetime
 {
     private TestDb? _database;
 

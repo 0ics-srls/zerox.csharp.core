@@ -6,7 +6,7 @@ namespace Zerox.Ef.Db.Tests;
 
 // A unit of work or a massive operation still open when the scope ends is a mistake (an await using
 // forgotten): its saves were swallowed or its transaction left open. The end of the scope says so.
-public sealed class OpenAtScopeEndTests : IAsyncLifetime
+public class OpenAtScopeEndTests : IAsyncLifetime
 {
     private TestDb? _database;
 

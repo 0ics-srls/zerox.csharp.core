@@ -4,9 +4,9 @@ using Zerox.Core.Reflection;
 
 namespace Zerox.Core.Tests.Reflection;
 
-public sealed class FastPropertyTests
+public class FastPropertyTests
 {
-    public sealed class Sample
+    public class Sample
     {
         private int _written;
 

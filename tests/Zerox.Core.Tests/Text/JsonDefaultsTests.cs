@@ -2,7 +2,7 @@ using Zerox.Core.Text;
 
 namespace Zerox.Core.Tests.Text;
 
-public sealed class JsonDefaultsTests
+public class JsonDefaultsTests
 {
     public enum SampleKind
     {
@@ -10,9 +10,9 @@ public sealed class JsonDefaultsTests
         Second,
     }
 
-    public sealed record Sample(string Name, SampleKind Kind, int? Count);
+    public record Sample(string Name, SampleKind Kind, int? Count);
 
-    internal sealed class FieldSample
+    internal class FieldSample
     {
         public string Name = "";
         public int Count;

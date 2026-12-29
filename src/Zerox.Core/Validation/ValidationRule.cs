@@ -4,7 +4,7 @@ namespace Zerox.Core.Validation;
 public delegate bool RuleWithError<in T>(T subject, out object? error);
 
 // One rule on one property ("" = the whole object).
-public sealed class ValidationRule<T>
+public class ValidationRule<T>
 {
     // Both forms of rule as one: a rule with a fixed error writes that error when the subject breaks it.
     private readonly RuleWithError<T> _check;

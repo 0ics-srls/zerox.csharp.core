@@ -7,7 +7,7 @@ using Zerox.Ef.Domain;
 namespace Zerox.Ef.Api.Tests.Sample.Domain;
 
 // The service of customers: the base's operations, and the merge and the rename, each run through RunAsync.
-public sealed class CustomerService(IRepository<Customer> customers, IRepository<Order> orders)
+public class CustomerService(IRepository<Customer> customers, IRepository<Order> orders)
     : EntityService<Customer>(customers), ICustomerService
 {
     // The example of a unit of work: two repositories, one write.

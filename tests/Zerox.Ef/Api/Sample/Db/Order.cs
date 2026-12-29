@@ -9,7 +9,7 @@ public enum OrderStatus
     Closed,
 }
 
-public sealed class Order : IEntity
+public class Order : IEntity
 {
     public int Id { get; set; }
 

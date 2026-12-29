@@ -2,16 +2,16 @@ using Zerox.Core.Reflection;
 
 namespace Zerox.Core.Tests.Reflection;
 
-public sealed class AttributeExtensionsTests
+public class AttributeExtensionsTests
 {
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Class, Inherited = true)]
-    public sealed class MarkAttribute(string name) : Attribute
+    public class MarkAttribute(string name) : Attribute
     {
         public string Name { get; } = name;
     }
 
     [Mark("child type")]
-    public sealed class Child;
+    public class Child;
 
     public class Marked
     {
@@ -26,7 +26,7 @@ public sealed class AttributeExtensionsTests
         public Child Child { get; set; } = new();
     }
 
-    public sealed class Derived : Marked
+    public class Derived : Marked
     {
         public override string Second { get; set; } = "";
     }

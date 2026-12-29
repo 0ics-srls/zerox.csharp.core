@@ -3,7 +3,7 @@ using Zerox.Core.Avalonia.ComponentModel;
 namespace Zerox.Core.Avalonia.Commands;
 
 // A task the bindings can follow; its outcome stays in the task (whoever awaits it gets the failure).
-public sealed class ObservableTask : PropertyContainer
+public class ObservableTask : PropertyContainer
 {
     public Task? Task { get; private set; }
 

@@ -6,7 +6,7 @@ namespace Zerox.Ef.Domain.Tests;
 
 // Every entity has a service; a derived service is served under its own contract and the base's, one
 // instance per scope.
-public sealed class ServiceRegistrationTests : IAsyncLifetime
+public class ServiceRegistrationTests : IAsyncLifetime
 {
     private static readonly ServiceProviderOptions Checked = new() { ValidateScopes = true, ValidateOnBuild = true };
 
@@ -20,7 +20,7 @@ public sealed class ServiceRegistrationTests : IAsyncLifetime
 
     public interface IItemService : IEntityService<Item>;
 
-    public sealed class ItemService(IRepository<Item> repository) : EntityService<Item>(repository), IItemService;
+    public class ItemService(IRepository<Item> repository) : EntityService<Item>(repository), IItemService;
 
     private IServiceCollection Services() => new ServiceCollection().AddZeroxDb<TestDbContext>(o => Db.Use(o));
 

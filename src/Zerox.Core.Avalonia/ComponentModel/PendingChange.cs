@@ -1,7 +1,7 @@
 namespace Zerox.Core.Avalonia.ComponentModel;
 
 // One property waiting for the pump: how many changes, how many sent, when the last one arrived.
-internal sealed class PendingChange
+internal class PendingChange
 {
     private long _changes;
     private long _sent;

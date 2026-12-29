@@ -6,7 +6,7 @@ namespace Zerox.Core.Statistics;
 
 // A numeric series: the last `capacity` points, sorted by key, and running statistics over every
 // sample since the last Clear. One lock: an add is atomic, a reader never sees half of it.
-public sealed class DataSeries<TKey, TValue> : IValueSeries<TValue>
+public class DataSeries<TKey, TValue> : IValueSeries<TValue>
     where TKey : struct, IComparable<TKey>
     where TValue : struct, INumber<TValue>
 {

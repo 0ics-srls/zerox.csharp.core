@@ -7,7 +7,7 @@ namespace Zerox.Ef.Domain.Tests;
 
 // A change the server decides alone: on a conflict the row is read again and the change applied again,
 // the last writer wins. A conflict needs a row version, so those tests run on PostgreSQL.
-public sealed class LastWriterWinsTests : IAsyncLifetime
+public class LastWriterWinsTests : IAsyncLifetime
 {
     private const string PostgresOnly = "SQLite has no row version: a conflict happens on PostgreSQL only.";
 

@@ -4,7 +4,7 @@ namespace Zerox.Core.Collections;
 
 // A ring of fixed capacity. Full: a push overwrites the item at the other end and returns it.
 // Thread safe (one lock); a view or ToArray is a copy.
-public sealed class CircularBuffer<T> : IEnumerable<T>
+public class CircularBuffer<T> : IEnumerable<T>
     where T : struct
 {
     private readonly Lock _lock = new();

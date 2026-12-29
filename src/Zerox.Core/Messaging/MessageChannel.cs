@@ -3,7 +3,7 @@ using Zerox.Core.ComponentModel;
 namespace Zerox.Core.Messaging;
 
 // One message in memory between a source and a destination held weakly (a channel never keeps a node alive).
-public sealed class MessageChannel<TKind> : NotifyingObject
+public class MessageChannel<TKind> : NotifyingObject
     where TKind : struct, Enum
 {
     private readonly Lock _lock = new();

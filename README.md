@@ -27,7 +27,7 @@ piece. The complete example, tested from the repository to HTTP, is
    (`rowversion`). Nothing of ours writes it: EF reads it back after every save. SQLite has no row
    version: there the lock is off, and a warning says so at startup.
 
-       public sealed class Customer : IEntity
+       public class Customer : IEntity
        {
            public int Id { get; set; }
            public string Name { get; set; } = "";
@@ -37,7 +37,7 @@ piece. The complete example, tested from the repository to HTTP, is
 
 2. The context adds `IDbContext` and nothing else; `ApplyOptimisticLock(Database)` ends the model:
 
-       public sealed class SampleDbContext(DbContextOptions<SampleDbContext> options) : DbContext(options), IDbContext
+       public class SampleDbContext(DbContextOptions<SampleDbContext> options) : DbContext(options), IDbContext
        {
            public DbSet<Customer> Customers => Set<Customer>();
            protected override void OnModelCreating(ModelBuilder modelBuilder) => modelBuilder.ApplyOptimisticLock(Database);
@@ -51,7 +51,7 @@ piece. The complete example, tested from the repository to HTTP, is
    An entity with operations of its own derives the service and registers it under its own contract
    and `IEntityService<T>`:
 
-       public sealed class CustomerService(IRepository<Customer> customers) : EntityService<Customer>(customers), ICustomerService { … }
+       public class CustomerService(IRepository<Customer> customers) : EntityService<Customer>(customers), ICustomerService { … }
        builder.Services.AddEntityService<Customer, ICustomerService, CustomerService>();
 
 4. Controllers with the JSON as is, the OpenAPI document clients are generated from, and the error
@@ -68,8 +68,8 @@ piece. The complete example, tested from the repository to HTTP, is
 5. One line per entity, over its service — the controller never touches the storage, and the project adds
    its own `[Authorize]`:
 
-       public sealed class OrdersController(IEntityService<Order> service) : EntityController<Order>(service);
-       public sealed class CustomersController(ICustomerService customers) : EntityController<Customer>(customers) { … }
+       public class OrdersController(IEntityService<Order> service) : EntityController<Order>(service);
+       public class CustomersController(ICustomerService customers) : EntityController<Customer>(customers) { … }
 
    It answers `POST api/Customers/load` (`LoadOptions`, DevExtreme's load options member by member,
    server-side: the options decide rows, columns or groups),
@@ -88,7 +88,7 @@ piece. The complete example, tested from the repository to HTTP, is
    writes its own:
 
        [Route("api/Reports")]
-       public sealed class ReportsController(IReports reports) : ResultController
+       public class ReportsController(IReports reports) : ResultController
        {
            [HttpGet("{year:int}")]
            public async Task<ActionResult<YearReport>> Year(int year, CancellationToken ct) => Answer(await reports.YearAsync(year, ct));

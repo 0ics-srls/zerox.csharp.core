@@ -2,14 +2,14 @@ using Zerox.Core.Editing;
 
 namespace Zerox.Core.Tests.Editing;
 
-public sealed class PocoExtensionsTests
+public class PocoExtensionsTests
 {
-    internal sealed class Inner
+    internal class Inner
     {
         public int X;
     }
 
-    internal sealed class Sample
+    internal class Sample
     {
         public string Name = "";
         private int _secret;
@@ -25,7 +25,7 @@ public sealed class PocoExtensionsTests
         }
     }
 
-    internal sealed class ById(int id, string name) : IComparable<ById>
+    internal class ById(int id, string name) : IComparable<ById>
     {
         public int Id { get; } = id;
 

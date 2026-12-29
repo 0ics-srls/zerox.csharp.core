@@ -5,7 +5,7 @@ using Zerox.Core.Cancellation;
 namespace Zerox.Core.Avalonia.Commands;
 
 // Cancels the scope of the run in progress.
-internal sealed class CancelCommand : ICommand
+internal class CancelCommand : ICommand
 {
     private CancellationScope? _scope;
 

@@ -5,7 +5,7 @@ namespace Zerox.Ef.Domain;
 /// that is no longer there. For an action that must read the current row before deciding (a state machine,
 /// a rule on stored values): it compares the versions first and throws this. The API answers 409.
 /// </summary>
-public sealed class StaleVersionException : Exception
+public class StaleVersionException : Exception
 {
     /// <summary>
     /// A conflict with the generic reason.

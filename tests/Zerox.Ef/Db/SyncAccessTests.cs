@@ -6,7 +6,7 @@ namespace Zerox.Ef.Db.Tests;
 
 // The session refuses every synchronous road to the database: what a repository or a context does
 // against the database is async, or it does not happen.
-public sealed class SyncAccessTests : IAsyncLifetime
+public class SyncAccessTests : IAsyncLifetime
 {
     private TestDb? _database;
 

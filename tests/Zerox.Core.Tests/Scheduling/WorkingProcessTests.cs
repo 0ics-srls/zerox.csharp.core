@@ -6,7 +6,7 @@ using Zerox.Core.Tests.Concurrency;
 
 namespace Zerox.Core.Tests.Scheduling;
 
-public sealed class WorkingProcessTests
+public class WorkingProcessTests
 {
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(5);
     private static CancellationToken Token => TestContext.Current.CancellationToken;

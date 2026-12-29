@@ -1,7 +1,7 @@
 namespace Zerox.Core.Cancellation;
 
 // The root of the cancellation tree, one per application: CancelAll() stops every scope.
-public sealed class Terminator(TimeProvider timeProvider) : IDisposable
+public class Terminator(TimeProvider timeProvider) : IDisposable
 {
     private readonly CancellationTokenSource _root = new();
     private readonly ScopeChildren _children = new();
@@ -24,7 +24,7 @@ public sealed class Terminator(TimeProvider timeProvider) : IDisposable
 }
 
 // A node of the tree: canceled by Cancel(), by its parent, or by its own timeout.
-public sealed class CancellationScope : IDisposable
+public class CancellationScope : IDisposable
 {
     private readonly CancellationToken _parent;
     private readonly CancellationTokenSource? _timeout;
@@ -77,7 +77,7 @@ public sealed class CancellationScope : IDisposable
 }
 
 // The live children of a node; one lock, no retry loop.
-internal sealed class ScopeChildren
+internal class ScopeChildren
 {
     private readonly Lock _lock = new();
     private readonly HashSet<CancellationScope> _items = [];

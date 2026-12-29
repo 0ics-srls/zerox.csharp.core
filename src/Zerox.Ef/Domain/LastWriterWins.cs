@@ -10,7 +10,7 @@ namespace Zerox.Ef.Domain;
 /// caller. A client's change at the version it read is not this: it is IRepository.Update with that
 /// version, refused when stale. No lock is ever taken, no explicit transaction: only saves.
 /// </summary>
-public sealed class LastWriterWins(IRepositoryFactory repositories)
+public class LastWriterWins(IRepositoryFactory repositories)
 {
     /// <summary>
     /// Attempts in all before the conflict reaches the caller (the API answers 409).

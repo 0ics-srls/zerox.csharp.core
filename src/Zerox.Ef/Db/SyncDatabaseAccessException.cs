@@ -5,7 +5,7 @@ namespace Zerox.Ef.Db;
 /// transaction or a connection opened without await. Everything against the database is async; the
 /// session refuses the rest, so the mistake is seen where it is made instead of blocking a thread.
 /// </summary>
-public sealed class SyncDatabaseAccessException : Exception
+public class SyncDatabaseAccessException : Exception
 {
     /// <summary>
     /// The refusal with the generic reason.

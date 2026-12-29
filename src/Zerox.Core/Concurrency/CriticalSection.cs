@@ -2,7 +2,7 @@ namespace Zerox.Core.Concurrency;
 
 // Mutual exclusion that holds across await (SemaphoreSlim is not bound to a thread, unlike lock/Monitor).
 // Acquired only with await: a thread never blocks waiting for it.
-public sealed class CriticalSection : IDisposable
+public class CriticalSection : IDisposable
 {
     private readonly SemaphoreSlim _gate = new(1, 1);
 

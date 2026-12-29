@@ -3,11 +3,11 @@ using Zerox.Core.Scheduling;
 
 namespace Zerox.Core.Tests.Scheduling;
 
-public sealed class JobSchedulerTests
+public class JobSchedulerTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private sealed class Worker
+    private class Worker
     {
         public int JM_1_cnt; // no suspend
         public int JM_2_cnt; // suspend-able

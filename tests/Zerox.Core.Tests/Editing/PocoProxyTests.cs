@@ -3,9 +3,9 @@ using Zerox.Core.Editing;
 
 namespace Zerox.Core.Tests.Editing;
 
-public sealed class PocoProxyTests
+public class PocoProxyTests
 {
-    internal sealed class SomeData
+    internal class SomeData
     {
         public string Name = string.Empty;
         public ushort HueMin;
@@ -14,7 +14,7 @@ public sealed class PocoProxyTests
         public bool Outside;
     }
 
-    internal sealed class SomeDataProxy : PocoProxy<SomeData>
+    internal class SomeDataProxy : PocoProxy<SomeData>
     {
         public SomeDataProxy()
         {
@@ -58,7 +58,7 @@ public sealed class PocoProxyTests
         public void SaveName() => SaveStateOf(nameof(SomeData.Name));
     }
 
-    internal sealed class SomeDataProps
+    internal class SomeDataProps
     {
         public string Name { get; set; } = string.Empty;
         public ushort HueMin { get; set; }
@@ -67,7 +67,7 @@ public sealed class PocoProxyTests
         public bool Outside { get; set; }
     }
 
-    internal sealed class SomeDataPropsProxy : PocoProxy<SomeDataProps>
+    internal class SomeDataPropsProxy : PocoProxy<SomeDataProps>
     {
         public SomeDataPropsProxy()
         {

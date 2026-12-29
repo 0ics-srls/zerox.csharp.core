@@ -3,7 +3,7 @@ using Zerox.Core.Avalonia.Threading;
 
 namespace Zerox.Core.Avalonia.Tests.Threading;
 
-public sealed class UiThreadTests
+public class UiThreadTests
 {
     // the UI thread is recognised the headless-safe way (CheckAccess is true on any thread in some headless setups)
     private static bool OnUi => SynchronizationContext.Current is AvaloniaSynchronizationContext;

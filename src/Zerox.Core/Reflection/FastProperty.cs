@@ -21,7 +21,7 @@ public static class FastProperty
 }
 
 // Getter and setter of a property compiled once; calls are delegates, not reflection.
-public sealed class FastProperty<TInstance, TValue>
+public class FastProperty<TInstance, TValue>
 {
     private readonly Func<TInstance, TValue>? _get;
     private readonly Action<TInstance, TValue>? _set;

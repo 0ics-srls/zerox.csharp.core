@@ -106,7 +106,7 @@ save a unit of work swallows, and cannot tell it.
 - "Features MUST be decomposed into blocks bottom-up by layer" → Core, Db, Domain, Api (errors, then document), then the UI.
 - "`@gate-final` is not in a plan" → PostgreSQL and the whole gate run at `/dev:j-close`.
 
-**At close, in the Memory Bank**: `systemPatterns.md` `!visibility` still speaks of `sealed`.
+**Memory Bank**: `systemPatterns.md` `!visibility` updated with block 01.
 
 ## Status
 - [x] Requirements gathered

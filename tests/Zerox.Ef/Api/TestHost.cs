@@ -10,7 +10,7 @@ using Zerox.Ef.Tests;
 
 namespace Zerox.Ef.Api.Tests;
 
-public sealed class Doc : IEntity
+public class Doc : IEntity
 {
     public int Id { get; set; }
 
@@ -20,14 +20,14 @@ public sealed class Doc : IEntity
     public uint Version { get; set; }
 }
 
-public sealed class Plain : IEntity
+public class Plain : IEntity
 {
     public int Id { get; set; }
 
     public string Name { get; set; } = "";
 }
 
-public sealed class HostDbContext(DbContextOptions<HostDbContext> options) : DbContext(options), IDbContext
+public class HostDbContext(DbContextOptions<HostDbContext> options) : DbContext(options), IDbContext
 {
     public DbSet<Doc> Docs => Set<Doc>();
 
@@ -37,7 +37,7 @@ public sealed class HostDbContext(DbContextOptions<HostDbContext> options) : DbC
 }
 
 // A real WebApplication on TestServer with the error handling and the JSON of Zerox.Ef.Api, on the test database (Sqlite in memory, or PostgreSQL).
-public sealed class TestHost : IAsyncDisposable
+public class TestHost : IAsyncDisposable
 {
     private readonly TestDatabase _database;
     private readonly WebApplication _app;
