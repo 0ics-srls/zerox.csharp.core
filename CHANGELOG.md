@@ -8,9 +8,13 @@ every assembly carries the version `2.0.<n>` of `version.build`.
 
 ### Changed
 - Every class and record is open to inheritance: none is `sealed` any more.
+- Zerox.Ef: `Repository<T>` is public and its operations are virtual, with the context in `Db`: an application derives it
+  and registers its class as `IRepository<T>` of an entity, or of every entity.
 
 ### Fixed
 - `DetachedWork` refuses a null `IDetachedFailures` when it is built; before, the first work that failed stopped the process.
+- Zerox.Ef: `IRepositoryFactory` gives the repository registered for the entity; before, it built the library's and an
+  application's own was ignored, by `LastWriterWins` too. `AddZeroxDb` no longer registers over a repository of the application.
 
 ## [2.0.0] - 2026-12-29
 

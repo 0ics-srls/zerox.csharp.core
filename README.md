@@ -48,6 +48,12 @@ piece. The complete example, tested from the repository to HTTP, is
 
        builder.Services.AddZeroxDb<SampleDbContext>(o => o.UseSqlite(connection)).AddZeroxDomain();
 
+   An entity that reads or writes its rows in its own way derives `Repository<T>`, overrides that operation alone and
+   registers the class; everything that works on the entity then goes through it:
+
+       public class CustomerRepository(IDbContext db) : Repository<Customer>(db) { … }
+       builder.Services.AddScoped<IRepository<Customer>, CustomerRepository>();
+
    An entity with operations of its own derives the service and registers it under its own contract
    and `IEntityService<T>`:
 

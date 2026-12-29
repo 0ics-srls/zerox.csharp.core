@@ -4,11 +4,19 @@ using Zerox.Ef.Core;
 
 namespace Zerox.Ef.Db;
 
-// The port, written once: it decides nothing and forwards to the context.
-internal class Repository<T> : IRepository<T> where T : class, IEntity
+/// <summary>
+/// The port to a table, written once: it decides nothing and forwards to the context. An application derives it to
+/// change an operation of an entity, overrides that operation alone, and registers the class as the
+/// <see cref="IRepository{T}"/> of the entity: it is the one injected and the one <see cref="IRepositoryFactory"/>
+/// gives. An override keeps what the contract promises.
+/// </summary>
+/// <typeparam name="T">The entity.</typeparam>
+public class Repository<T> : IRepository<T> where T : class, IEntity
 {
-    private readonly IDbContext _db;
-
+    /// <summary>
+    /// The repository of the entity on the context of the scope.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The context has no session rules (UseZeroxSession).</exception>
     public Repository(IDbContext db)
     {
         ArgumentNullException.ThrowIfNull(db);
@@ -17,21 +25,30 @@ internal class Repository<T> : IRepository<T> where T : class, IEntity
             throw new InvalidOperationException(
                 "The context is not configured with UseZeroxSession(): the unit of work would not swallow the saves. " +
                 "Register the context with AddZeroxDb, or build its options with UseZeroxSession().");
-        _db = db;
+        Db = db;
     }
 
-    public IQueryable<T> Query(bool tracked = false) => tracked ? _db.Set<T>() : _db.Set<T>().AsNoTracking();
+    /// <summary>
+    /// The context of the scope, for the operations a derived repository changes.
+    /// </summary>
+    protected IDbContext Db { get; }
 
-    public IEnumerable<T> Local() => _db.Set<T>().Local;
+    /// <inheritdoc/>
+    public virtual IQueryable<T> Query(bool tracked = false) => tracked ? Db.Set<T>() : Db.Set<T>().AsNoTracking();
 
-    public async Task<T?> GetByIdAsync(int id, CancellationToken ct = default) =>
-        await _db.Set<T>().FindAsync([id], ct).ConfigureAwait(false);
+    /// <inheritdoc/>
+    public virtual IEnumerable<T> Local() => Db.Set<T>().Local;
 
-    public void Update(T entity, IReadOnlyCollection<string> fields)
+    /// <inheritdoc/>
+    public virtual async Task<T?> GetByIdAsync(int id, CancellationToken ct = default) =>
+        await Db.Set<T>().FindAsync([id], ct).ConfigureAwait(false);
+
+    /// <inheritdoc/>
+    public virtual void Update(T entity, IReadOnlyCollection<string> fields)
     {
         ArgumentNullException.ThrowIfNull(entity);
         ArgumentNullException.ThrowIfNull(fields);
-        var entry = _db.Set<T>().Attach(entity);
+        var entry = Db.Set<T>().Attach(entity);
         foreach (var name in fields)
         {
             var property = entry.Metadata.FindProperty(name)
@@ -42,7 +59,8 @@ internal class Repository<T> : IRepository<T> where T : class, IEntity
         }
     }
 
-    public bool TryDeleteById(int id, ulong? versionReadByClient)
+    /// <inheritdoc/>
+    public virtual bool TryDeleteById(int id, ulong? versionReadByClient)
     {
         var stub = Activator.CreateInstance<T>();
         stub.Id = id;
@@ -56,41 +74,50 @@ internal class Repository<T> : IRepository<T> where T : class, IEntity
                 $"{typeof(T).Name}.{rowVersion.Name} is a shadow row version: the version the client read is set on a property of the entity.");
             property.SetValue(stub, value);
         }
-        _db.Set<T>().Remove(stub);
+        Db.Set<T>().Remove(stub);
         return true;
     }
 
-    public bool HasRowVersion => RowVersion() is not null;
+    /// <inheritdoc/>
+    public virtual bool HasRowVersion => RowVersion() is not null;
 
-    public async Task AddAsync(T entity, CancellationToken ct = default) =>
-        await _db.Set<T>().AddAsync(entity, ct).ConfigureAwait(false);
+    /// <inheritdoc/>
+    public virtual async Task AddAsync(T entity, CancellationToken ct = default) =>
+        await Db.Set<T>().AddAsync(entity, ct).ConfigureAwait(false);
 
-    public Task AddRangeAsync(IEnumerable<T> entities, CancellationToken ct = default) =>
-        _db.Set<T>().AddRangeAsync(entities, ct);
+    /// <inheritdoc/>
+    public virtual Task AddRangeAsync(IEnumerable<T> entities, CancellationToken ct = default) =>
+        Db.Set<T>().AddRangeAsync(entities, ct);
 
-    public void Delete(T entity) => _db.Set<T>().Remove(entity);
+    /// <inheritdoc/>
+    public virtual void Delete(T entity) => Db.Set<T>().Remove(entity);
 
-    public void DeleteRange(IEnumerable<T> entities) => _db.Set<T>().RemoveRange(entities);
+    /// <inheritdoc/>
+    public virtual void DeleteRange(IEnumerable<T> entities) => Db.Set<T>().RemoveRange(entities);
 
-    public Task<int> SaveChangesAsync(CancellationToken ct = default) => _db.SaveChangesAsync(ct);
+    /// <inheritdoc/>
+    public virtual Task<int> SaveChangesAsync(CancellationToken ct = default) => Db.SaveChangesAsync(ct);
 
-    public IUnitOfWork OpenUnitOfWork() => DbSession.Of(_db).OpenBoundary(_db);
+    /// <inheritdoc/>
+    public virtual IUnitOfWork OpenUnitOfWork() => DbSession.Of(Db).OpenBoundary(Db);
 
-    public async Task<IMassiveOpHandler<T>> OpenMassiveAsync(CancellationToken ct = default)
+    /// <inheritdoc/>
+    public virtual async Task<IMassiveOpHandler<T>> OpenMassiveAsync(CancellationToken ct = default)
     {
         // A retrying provider refuses the first write inside a transaction opened outside its strategy: said here, at once.
-        if (_db.Database.CreateExecutionStrategy().RetriesOnFailure)
+        if (Db.Database.CreateExecutionStrategy().RetriesOnFailure)
             throw new InvalidOperationException("The provider retries failed commands, and refuses a transaction opened outside its execution strategy: use RunMassiveAsync.");
-        return await DbSession.Of(_db).OpenMassiveAsync<T>(_db, ct).ConfigureAwait(false);
+        return await DbSession.Of(Db).OpenMassiveAsync<T>(Db, ct).ConfigureAwait(false);
     }
 
-    public Task<TResult> RunMassiveAsync<TResult>(Func<IMassiveOpHandler<T>, CancellationToken, Task<TResult>> work, CancellationToken ct = default)
+    /// <inheritdoc/>
+    public virtual Task<TResult> RunMassiveAsync<TResult>(Func<IMassiveOpHandler<T>, CancellationToken, Task<TResult>> work, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(work);
-        return _db.Database.CreateExecutionStrategy().ExecuteAsync(
+        return Db.Database.CreateExecutionStrategy().ExecuteAsync(
             async attempt =>
             {
-                var massive = await DbSession.Of(_db).OpenMassiveAsync<T>(_db, attempt).ConfigureAwait(false);
+                var massive = await DbSession.Of(Db).OpenMassiveAsync<T>(Db, attempt).ConfigureAwait(false);
                 await using (massive.ConfigureAwait(false))
                 {
                     var result = await work(massive, attempt).ConfigureAwait(false);
@@ -101,16 +128,17 @@ internal class Repository<T> : IRepository<T> where T : class, IEntity
             ct);
     }
 
-    public void DetachAll()
+    /// <inheritdoc/>
+    public virtual void DetachAll()
     {
-        foreach (var entry in _db.ChangeTracker.Entries<T>().ToList())
+        foreach (var entry in Db.ChangeTracker.Entries<T>().ToList())
             entry.State = EntityState.Detached;
     }
 
     // A row version as EF defines it (IsRowVersion, [Timestamp]); IDbContext exposes no Model: the entity
     // type comes from the set.
     private IProperty? RowVersion() =>
-        _db.Set<T>().EntityType.GetProperties()
+        Db.Set<T>().EntityType.GetProperties()
             .SingleOrDefault(p => p.IsConcurrencyToken && p.ValueGenerated == ValueGenerated.OnAddOrUpdate);
 
     // A number from the client in the row version's own type (uint, ulong or long: ApplyOptimisticLock refuses
