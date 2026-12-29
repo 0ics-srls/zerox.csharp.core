@@ -2,6 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+# THE USER — READ FIRST
+
+**Talk to the user in Italian.** Every answer, question (AskUserQuestion included), summary and
+explanation is in Italian. Code, identifiers and commit messages stay as the project writes them.
+
+**The user is a programmer.** Nothing more than what this file and the project's rules say.
+
 # CODING & INTERACTION NOTES
 
 If you want to ask questions for more spec or other info always use AskUserQuestion tool.
@@ -40,10 +47,10 @@ capability, then read the type with LSAI. A change to the public surface updates
 
 ## Build & Test
 
-- Build: `dotnet build zerox.csharp.core.slnx -warnaserror` (0 warnings)
+- Build: `dotnet build zerox.csharp.core.slnx` (every warning is an error)
 - Fast tests: `dotnet test --solution zerox.csharp.core.slnx -- --filter-not-trait "Category=Integration"`
 - All tests: `dotnet test --solution zerox.csharp.core.slnx`
-- Everything: `tools/verify.sh` ([1/4] build, [2/4] format, [3/4] tests, [4/4] ast-grep)
+- Everything: `tools/verify.sh` ([1/3] build, [2/3] tests, [3/3] ast-grep)
 - Zerox.Ef on a real PostgreSQL: `tools/test-postgres.sh` (a throwaway `postgres:16-alpine` in Docker, the three Ef test projects against it through `ZEROX_EF_TEST_POSTGRES`, one database per test class); without it the Ef tests run on Sqlite in memory
 
 ## Memory Bank - Critical System
@@ -94,7 +101,8 @@ somebody else's machine.
 
 Grep is the fallback ONLY when no code-intelligence server is present — and an empty result from a
 server that is still indexing means "not ready", NOT "0 matches". The full discipline (per-query
-preflight, readiness check, scoping) is `.claude/commands/mind-sets/code-navigation.md`.
+preflight, readiness check, scoping) is the mindset `code-navigation`
+of the plugin `dev` (`/dev:mind-sets:code-navigation`).
 
 **When spawning subagents, ALWAYS include this in the agent prompt verbatim:**
 > "Use the code-intelligence MCP server named by `@code-nav-local` / `@code-nav-external` in

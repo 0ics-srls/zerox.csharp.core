@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "lsai": {
-      "command": "/Users/mail0ics.it/.lsai/run",
+      "command": "${HOME}/.lsai/run",
       "args": ["--stdio"]
     },
     "cvm": {

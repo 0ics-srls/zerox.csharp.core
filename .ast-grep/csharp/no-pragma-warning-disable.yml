@@ -1,0 +1,9 @@
+id: no-pragma-warning-disable
+language: csharp
+severity: error
+message: "A warning is fixed in the code that raises it, not disabled (principles 6.1): a rule is relaxed only by the project owner, in the pack's .editorconfig, with its reason."
+# Every file, tests included: zero warnings holds for them too. Generated code is left out by the gate
+# (lint-rules/manifest.yaml, generated).
+rule:
+  kind: preproc_pragma
+  regex: "warning\\s+disable"

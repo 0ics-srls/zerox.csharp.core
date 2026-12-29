@@ -1,0 +1,9 @@
+id: no-nullable-disable
+language: csharp
+severity: error
+message: "`#nullable disable` turns the nullable analysis off for the rest of the file: fix the types instead (code principles 3.3)."
+# Generated code — EF Core writes `#nullable disable` at the top of every migration — is left out by the
+# gate (lint-rules/manifest.yaml, generated).
+rule:
+  kind: preproc_nullable
+  regex: "disable"
