@@ -12,6 +12,9 @@ every assembly carries the version `2.0.<n>` of `version.build`.
   and registers its class as `IRepository<T>` of an entity, or of every entity.
 - Zerox.Ef: a service overrides `EntityService<T>.EditableFields` to let an update write fewer fields, and
   `EntityService<T>.OutcomeOf` to give an exception of its own its outcome.
+- Zerox.Ef: the error middleware asks the application's `IExceptionHandler`s first, in the order they are registered, and
+  answers what they leave. One an application had already registered, never called until now, is called.
+- Zerox.Ef: `ResultController.Answer` is virtual: a controller gives an outcome another status.
 
 ### Fixed
 - `DetachedWork` refuses a null `IDetachedFailures` when it is built; before, the first work that failed stopped the process.

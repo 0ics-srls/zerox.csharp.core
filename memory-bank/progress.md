@@ -7,6 +7,6 @@
 ✓02-detached-null-failures::constructor refuses null (ArgumentNullException);fast run 862✓
 ✓03-own-repository::Repository<T> public+virtual,context in `Db`;RepositoryFactory←scope's IServiceProvider;AddZeroxDb TryAdd→application's repository wins before|after;fast run 868✓
 ✓04-service-override-points::EntityService<T>.EditableFields (fields an update writes) + OutcomeOf<TResult>(Exception) (exception→status),both protected virtual;fast run 872✓
-?05-own-http-answers
+✓05-own-http-answers::ErrorHandlingMiddleware asks the application's IExceptionHandlers first (¬after the response started;a broken one logged→library's answer);ResultController.Answer virtual;fast run 880✓
 ?06-own-openapi
 ?07-own-message-window

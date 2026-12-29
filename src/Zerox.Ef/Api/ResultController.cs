@@ -20,8 +20,9 @@ public abstract class ResultController : ControllerBase
     /// The one translation of an outcome into HTTP: Ok 200 with the value, Created 201 with the value, Deleted
     /// 204, NotFound 404, Conflict 409, Invalid and Failed 400 — each failure a ProblemDetails with the reason and
     /// the code of its status; Faulted rethrows the exception it carries to the error middleware (logged, 500).
+    /// An application with another status for an outcome overrides it and leaves the others to the base.
     /// </summary>
-    protected ActionResult Answer<TValue>(OpResult<TValue> result)
+    protected virtual ActionResult Answer<TValue>(OpResult<TValue> result)
     {
         ArgumentNullException.ThrowIfNull(result);
         return result.Status switch

@@ -46,10 +46,20 @@ public class ResultControllerTests : IAsyncLifetime
         public ActionResult Translate<TValue>(OpResult<TValue> result) => Answer(result);
     }
 
-    private ProbeController Probe() => new()
+    // An application whose clients tell a refusal of the domain (422) from a wrong request (400).
+    private class RefusingController : ProbeController
     {
-        ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { RequestServices = _scope.ServiceProvider } },
-    };
+        protected override ActionResult Answer<TValue>(OpResult<TValue> result) =>
+            result.Status == OpStatus.Failed ? UnprocessableEntity() : base.Answer(result);
+    }
+
+    private ProbeController Probe() => Ready(new ProbeController());
+
+    private ProbeController Ready(ProbeController controller)
+    {
+        controller.ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { RequestServices = _scope.ServiceProvider } };
+        return controller;
+    }
 
     private static OpResult<string> Outcome(OpStatus status) => status switch
     {
@@ -67,6 +77,16 @@ public class ResultControllerTests : IAsyncLifetime
     public void Should_AnswerTheStatusOfTheOutcome_WhenTheControllerHasNoEntity(OpStatus status, int expected)
     {
         var answer = Probe().Translate(Outcome(status));
+
+        answer.Should().BeAssignableTo<IStatusCodeActionResult>().Which.StatusCode.Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData(OpStatus.Failed, StatusCodes.Status422UnprocessableEntity)]
+    [InlineData(OpStatus.Invalid, StatusCodes.Status400BadRequest)]
+    public void Should_AnswerItsOwnStatus_WhenAControllerOverridesAnswer(OpStatus status, int expected)
+    {
+        var answer = Ready(new RefusingController()).Translate(Outcome(status));
 
         answer.Should().BeAssignableTo<IStatusCodeActionResult>().Which.StatusCode.Should().Be(expected);
     }

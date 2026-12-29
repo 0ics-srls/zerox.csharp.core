@@ -56,7 +56,8 @@ public class TestHost : IAsyncDisposable
 
     public IServiceProvider Services => _app.Services;
 
-    public static async Task<TestHost> StartAsync(Action<WebApplication> map)
+    // The services are the application's own, added after the library's.
+    public static async Task<TestHost> StartAsync(Action<WebApplication> map, Action<IServiceCollection>? services = null)
     {
         var database = await TestDatabase.OpenAsync();
         var logs = new LogCapture();
@@ -67,6 +68,7 @@ public class TestHost : IAsyncDisposable
         builder.Services.AddZeroxDb<HostDbContext>(o => database.Use(o));
         builder.Services.AddControllers().AddZeroxJson();
         builder.Services.AddZeroxProblemDetails();
+        services?.Invoke(builder.Services);
 
         var app = builder.Build();
         app.UseZeroxErrorHandling();
