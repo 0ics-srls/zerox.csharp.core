@@ -28,6 +28,7 @@
 !devextreme::Take bounds the GROUPS,null/"" first in key order→exclude empties in the filter,¬after the take;client filters arrive as JsonElements→LoadConversion.BoundFilter,the one binding road
 !lsai::index keeps deleted files until reopened→prove absence with ls+git;empty result while indexing ¬= zero matches
 !openapi::Sample.json is rewritten by OpenApiDocumentTests→read its diff
+!openapi-interceptors::a project calling AddOpenApi itself references Microsoft.AspNetCore.OpenApi directly,else CS9137;a public test controller enters Sample.json→ApiExplorerSettings GroupName of its own
 !analyzers::async tests:DisposeAsync ¬Dispose (CA1849),no ConfigureAwait (xUnit1030);a lambda over a disposable awaits inside (CA2025)
 !msbuild::'--' in an XML comment of a .props breaks restore silently (MSB4024)
 

@@ -15,6 +15,8 @@ every assembly carries the version `2.0.<n>` of `version.build`.
 - Zerox.Ef: the error middleware asks the application's `IExceptionHandler`s first, in the order they are registered, and
   answers what they leave. One an application had already registered, never called until now, is called.
 - Zerox.Ef: `ResultController.Answer` is virtual: a controller gives an outcome another status.
+- Zerox.Ef: `ProblemResponses` and `LoadResults`, the parts of the OpenAPI document that describe the errors and the loads,
+  are public: an application derives them for its own codes, answers and loads.
 
 ### Fixed
 - `DetachedWork` refuses a null `IDetachedFailures` when it is built; before, the first work that failed stopped the process.
