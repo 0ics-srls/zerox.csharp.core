@@ -115,4 +115,4 @@ save a unit of work swallows, and cannot tell it.
 - [x] Organization approved
 - [x] Plan reviewed
 - [x] Development done (/dev:j-cvm-exec-plan)
-- [ ] Closed (/dev:j-close)
+- [x] Closed (/dev:j-close)
