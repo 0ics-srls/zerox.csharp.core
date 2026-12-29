@@ -26,7 +26,7 @@ assetforge as a submodule.
 - Projects: `src/Zerox.Core` (no UI), `src/Zerox.Core.Avalonia` (Avalonia 12.1.4, references `Zerox.Core`), `src/Zerox.Dnf`, the database → API family in `src/Zerox.Ef/{Core,Db,Domain,Api}` (projects `Zerox.Ef.Core` … `Zerox.Ef.Api`, each references the one before; `Zerox.Ef.Core` has no dependency); tests in `tests/<Project>.Tests`, the family's in `tests/Zerox.Ef/{Db,Domain,Api}`
 - Folders follow the namespace, one folder per segment below the root project folder: a family of projects `Zerox.X.A`, `Zerox.X.B` lives in `src/Zerox.X/A`, `src/Zerox.X/B` (never side by side as `src/Zerox.X.A`)
 - Tests: xunit.v3.mtp-v2 4.0.2 + AwesomeAssertions 9.6.0 on the Microsoft Testing Platform; names `Should_<Outcome>_When<Condition>`; Avalonia tests through `HeadlessUi.RunAsync` (Avalonia.Headless 12.1.4 `HeadlessUnitTestSession` + plain `[Fact]`; never Avalonia.Headless.XUnit); in a test the UI thread is recognised by `SynchronizationContext.Current is AvaloniaSynchronizationContext` (headless `Dispatcher.UIThread.CheckAccess()` is true on any thread)
-- Version: `version.build` → every assembly `1.0.<n>`
+- Version: `version.build` → every assembly `2.0.<n>`
 
 ## Rules
 
@@ -47,7 +47,7 @@ capability, then read the type with LSAI. A change to the public surface updates
 
 ## Build & Test
 
-- Build: `dotnet build zerox.csharp.core.slnx` (every warning is an error)
+- Build: `dotnet build zerox.csharp.core.slnx -warnaserror` (every warning is an error, MSBuild's included: 0 warnings, 0 errors)
 - Fast tests: `dotnet test --solution zerox.csharp.core.slnx -- --filter-not-trait "Category=Integration"`
 - All tests: `dotnet test --solution zerox.csharp.core.slnx`
 - Everything: `tools/verify.sh` ([1/3] build, [2/3] tests, [3/3] ast-grep)

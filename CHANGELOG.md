@@ -2,9 +2,11 @@
 
 All notable changes to this project are written here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A release is a git tag `v<major>.<minor>.<patch>` on `main`;
-every assembly carries the version `1.0.<n>` of `version.build`.
+every assembly carries the version `2.0.<n>` of `version.build`.
 
 ## [Unreleased]
+
+## [2.0.0] - 2026-12-29
 
 ### Zerox.Core
 - Concurrency: detached work as a service — `IDetachedWork.Start(work, what)` starts work nobody awaits, outside the
@@ -12,6 +14,8 @@ every assembly carries the version `1.0.<n>` of `version.build`.
   words: the process goes on. A cancellation escaping the work is its end. `DetachedWork` is the implementation.
 - Scheduling and statistics: `WorkingProcess` and `RemoteDataProvider` start their loop through the detached work; a
   cycle (a collect) that throws is handed to the failures with the loop's name and the next one runs, not counted.
+- Collections: `BitMask` writes itself on a stream and is read from one (`Serialize`, `Deserialize`: size and words,
+  little endian), and gives a mask of another size with the same bits (`Resized`).
 
 ### Breaking
 - `OwnerQueue.StartDetached` is removed: start the work through `IDetachedWork.Start`.
@@ -19,9 +23,13 @@ every assembly carries the version `1.0.<n>` of `version.build`.
   arguments.
 
 ### Fixed
-
-- `AsyncCommand`: a run ends only after its work, also when a handler of `CanExecuteChanged` throws; the scope is no longer disposed under a running work.
+- `AsyncCommand`: a run ends only after its work, also when a handler of `CanExecuteChanged` throws; the scope is no
+  longer disposed under a running work.
 - `OwnerQueue`: the disposal releases its cancellation source; the token stays canceled for the jobs.
+
+### Build
+- The rules of the build are the ones that find a defect (`.editorconfig` lists them), every warning is an error; the
+  format check is gone.
 
 ## [1.0.0] - 2026-11-27
 

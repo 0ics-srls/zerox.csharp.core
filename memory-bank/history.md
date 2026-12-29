@@ -9,3 +9,4 @@
 ✓12 findings of the pack fixed in code,¬suppressed{7d574be}:AsyncCommand kept its scope until the work ends (was a bug when a CanExecuteChanged handler throws),OwnerQueue disposes its cancellation source,ThrottlePump queues flushes,TestDatabase drops with EnsureDeletedAsync
 ✓gate-final:build 0/0,ast-grep✓,shellcheck✓,863✓+28 skip,PostgreSQL 77/179/120,0 failed
 ✓Memory Bank compacted
+✓release v2.0.0:17-detached-work,BitMask streams+Resized,analyzer fixes;-warnaserror kept in every command (©User:0 warnings,0 errors)
