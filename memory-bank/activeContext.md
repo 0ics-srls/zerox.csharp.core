@@ -3,7 +3,7 @@
 # CURRENT TASK ONLY — overwrite, do not append
 
 [TASK]
-@state::DEVELOP
+@state::CLOSE
 @feature::18-fixing-sealed-and-bugs
 @branch::feature/18-fixing-sealed-and-bugs
 @plan::tasks/18-fixing-sealed-and-bugs/plan.md
