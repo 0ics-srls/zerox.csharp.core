@@ -16,6 +16,8 @@ public interface IDetachedFailures
 
 public class DetachedWork(IDetachedFailures failures) : IDetachedWork
 {
+    private readonly IDetachedFailures _failures = failures ?? throw new ArgumentNullException(nameof(failures));
+
     public void Start(Func<Task> work, string what)
     {
         ArgumentNullException.ThrowIfNull(work);
@@ -37,7 +39,7 @@ public class DetachedWork(IDetachedFailures failures) : IDetachedWork
         }
         catch (Exception failure)   // the one place a detached work's failure changes hands: to its handler
         {
-            failures.Failed(failure, what);
+            _failures.Failed(failure, what);
         }
     }
 }

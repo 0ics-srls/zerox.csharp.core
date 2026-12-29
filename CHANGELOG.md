@@ -9,6 +9,9 @@ every assembly carries the version `2.0.<n>` of `version.build`.
 ### Changed
 - Every class and record is open to inheritance: none is `sealed` any more.
 
+### Fixed
+- `DetachedWork` refuses a null `IDetachedFailures` when it is built; before, the first work that failed stopped the process.
+
 ## [2.0.0] - 2026-12-29
 
 ### Zerox.Core

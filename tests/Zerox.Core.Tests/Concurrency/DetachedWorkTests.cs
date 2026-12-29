@@ -123,6 +123,15 @@ public class DetachedWorkTests
         steps.Should().Equal("outer", "inner");
     }
 
+    // Accepted, it would stop the process at the first work that fails.
+    [Fact]
+    public void Should_Throw_WhenTheFailuresHandlerIsNull()
+    {
+        var create = () => new DetachedWork(null!);
+
+        create.Should().Throw<ArgumentNullException>().WithParameterName("failures");
+    }
+
     public static TheoryData<Action<IDetachedWork>, Type> RefusedWorks()
     {
         var data = new TheoryData<Action<IDetachedWork>, Type>();
