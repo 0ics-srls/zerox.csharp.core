@@ -124,7 +124,7 @@ piece. The complete example, tested from the repository to HTTP, is
 The library is consumed as a git submodule, by project references:
 
     git submodule add https://github.com/0ics-srls/zerox.csharp.core.git externals/zerox.csharp.core
-    git -C externals/zerox.csharp.core checkout v2.0.0
+    git -C externals/zerox.csharp.core checkout v3.0.0
 
 A release is a tag `v<major>.<minor>.<patch>` on `main`; what each one changes is in [CHANGELOG.md](CHANGELOG.md).
 

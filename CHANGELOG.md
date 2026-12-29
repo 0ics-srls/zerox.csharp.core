@@ -2,9 +2,11 @@
 
 All notable changes to this project are written here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A release is a git tag `v<major>.<minor>.<patch>` on `main`;
-every assembly carries the version `2.0.<n>` of `version.build`.
+every assembly carries the version `3.0.<n>` of `version.build`.
 
 ## [Unreleased]
+
+## [3.0.0] - 2026-12-29
 
 ### Changed
 - Every class and record is open to inheritance: none is `sealed` any more.

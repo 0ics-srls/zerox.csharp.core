@@ -3,7 +3,7 @@
 # CURRENT TASK ONLY — overwrite, do not append
 
 [TASK]
-@state::IDLE;no active task;features 01..18 merged in main
+@state::IDLE;no active task;features 01..18 merged in main and released:v3.0.0 (2026-12-29,origin+GitHub release)
 
 [NEXT]
 ?assetforge-server::its workarounds can go (AppService.UpdateAsync→EditableFields,CreateAsync→OutcomeOf,StorageUnavailableFilter→IExceptionHandler,V2Responses→ProblemResponses,UsageRecordsPage→LoadResults);by its own plan

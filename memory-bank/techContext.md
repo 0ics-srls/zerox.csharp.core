@@ -3,7 +3,7 @@
 # Technical facts
 
 [STACK]
-@dotnet::SDK 10.0.400 (global.json latestFeature),C# 14,zerox.csharp.core.slnx,CPM + transitive pinning,artifacts output,version.build → 2.0.<n> (major.minor in Directory.Build.props)
+@dotnet::SDK 10.0.400 (global.json latestFeature),C# 14,zerox.csharp.core.slnx,CPM + transitive pinning,artifacts output,version.build → 3.0.<n> (major.minor in Directory.Build.props)
 @tests::xunit.v3.mtp-v2 4.0.2 + AwesomeAssertions 9.6.0,Microsoft Testing Platform;names Should_<Outcome>_When<Condition>
 @ui::Avalonia 12.1.4 + Avalonia.Headless 12.1.4 (HeadlessUnitTestSession + plain [Fact];Avalonia.Headless.XUnit 12.1.4 incompatible with xunit v3 4.x);UI thread in tests = SynchronizationContext.Current is AvaloniaSynchronizationContext,never Dispatcher.UIThread.CheckAccess() (true on any thread headless)
 @lint::gate = the build,0 warnings+0 errors (©User 2026-12-29:warnings as errors always on;-warnaserror covers MSBuild too;Directory.Build.props TreatWarningsAsErrors,AnalysisLevel latest;.editorconfig = the plugin pack's CA rules + CA2007,off in tests/);no format check (©User 2026-12-29);ast-grep scan --off=no-sealed-class (sgconfig.yml → .ast-grep/{_shared,csharp,shell});shellcheck on tools/*.sh
@@ -11,7 +11,7 @@
 @ai-agent::the set is the Claude Code plugin dev@ai-agent (/dev:* commands),no submodule since 2026-12-29;MCP lsai + cvm (.mcp.json)
 
 @packages::Core:FastDeepCloner 1.3.6,ObjectsComparer 1.4.1;Ef:EF Core Relational 10.0.13,DevExtreme.AspNet.Data 5.1.0,Microsoft.AspNetCore.OpenApi 10.0.13;tests:Sqlite 10.0.13,Npgsql 10.0.3,TestHost,TimeProvider.Testing,Scalar
-@release::tag v<major>.<minor>.<patch> on main + CHANGELOG.md;last v2.0.0 (2026-12-29);version.build = 0
+@release::tag v<major>.<minor>.<patch> on main + CHANGELOG.md;last v3.0.0 (2026-12-29);version.build = 0
 
 [CATALOG]
 @docs/catalog.md::what the library offers by need (type + file),entry point for LSAI lookups
