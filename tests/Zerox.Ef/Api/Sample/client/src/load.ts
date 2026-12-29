@@ -3,8 +3,8 @@
 import type { LoadGroup, LoadOptions, ProblemDetails } from "./api/model";
 
 // Four levels of nesting, counted by the length of a tuple.
-type Limit = [unknown, unknown, unknown, unknown];
-type Nested<V> =
+export type Limit = [unknown, unknown, unknown, unknown];
+export type Nested<V> =
   NonNullable<V> extends readonly unknown[]
     ? never
     : NonNullable<V> extends object
@@ -22,10 +22,11 @@ export type Path<T, Seen extends unknown[] = []> = Seen extends Limit
             : `${K}.${Path<Nested<T[K]>, [...Seen, unknown]>}`);
     }[keyof T & string];
 
-type Head<P extends string> = P extends `${infer H}.${string}` ? H : P;
-type Rest<P extends string, K extends string> = P extends `${K}.${infer R}`
-  ? R
-  : never;
+export type Head<P extends string> = P extends `${infer H}.${string}` ? H : P;
+export type Rest<
+  P extends string,
+  K extends string,
+> = P extends `${K}.${infer R}` ? R : never;
 
 /** T with only the selected paths, nested objects kept: what the server returns for Select. */
 export type Selected<T, P extends string> = {
@@ -107,12 +108,12 @@ export interface GroupOf<I> {
   summary?: (number | null)[];
 }
 
-type Row<T, R> = R extends {
+export type Row<T, R> = R extends {
   readonly Select: readonly (infer S extends string)[];
 }
   ? Selected<T, S>
   : T;
-type Groups<G> = G extends readonly [unknown, ...infer Tail]
+export type Groups<G> = G extends readonly [unknown, ...infer Tail]
   ? GroupOf<Tail extends readonly [] ? null : Groups<Tail>[]>
   : never;
 
@@ -130,11 +131,14 @@ export interface Loaded<D> {
   summary?: (number | null)[];
 }
 
-/** A generated load call — Customers_Load, Orders_Load — with its answers: the result, or the ProblemDetails. */
-export type LoadCall = (options?: LoadOptions | null) => Promise<{
+/** The answer of a generated load call: the result, or the ProblemDetails. */
+export interface LoadAnswer {
   status: number;
   data: { data: readonly unknown[] } | ProblemDetails;
-}>;
+}
+
+/** A generated load call: Customers_Load, Orders_Load. */
+export type LoadCall = (options?: LoadOptions | null) => Promise<LoadAnswer>;
 
 /** The entity a generated load call lists, read from its result: the rows of LoadResultOf<T>. */
 export type EntityOf<C extends LoadCall> =
