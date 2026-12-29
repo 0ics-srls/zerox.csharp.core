@@ -5,8 +5,8 @@ using Avalonia.Media;
 
 namespace Zerox.Core.Avalonia.Dialogs;
 
-// The message window, built in code; the look comes from the application's theme.
-internal class MessageWindow : Window
+/// <summary>The message window, built in code; the look comes from the application's theme.</summary>
+public class MessageWindow : Window
 {
     private readonly TaskCompletionSource<bool> _result = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool _ok;

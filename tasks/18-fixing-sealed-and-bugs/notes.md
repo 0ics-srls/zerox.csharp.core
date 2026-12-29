@@ -114,5 +114,5 @@ save a unit of work swallows, and cannot tell it.
 - [x] Inventory done
 - [x] Organization approved
 - [x] Plan reviewed
-- [ ] Development done (/dev:j-cvm-exec-plan)
+- [x] Development done (/dev:j-cvm-exec-plan)
 - [ ] Closed (/dev:j-close)

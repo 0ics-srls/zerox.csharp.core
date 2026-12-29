@@ -23,13 +23,34 @@ public class DialogServiceTests
             owner.Show();
         }
         var service = new DialogService(() => owner);
+        return (service, Watch(service));
+    }
+
+    // Takes note of the window the service opens.
+    private static Opening Watch(DialogService service)
+    {
         var opening = new Opening();
         service.Opened += window =>
         {
             opening.Window = window;
             opening.OnUi = SynchronizationContext.Current is AvaloniaSynchronizationContext;
         };
-        return (service, opening);
+        return opening;
+    }
+
+    // An application with its own words: on the buttons, and as the title of a question.
+    public class YesNoDialogs : DialogService
+    {
+        protected override MessageWindow CreateWindow(MessageKind kind, string title, string message)
+        {
+            var window = base.CreateWindow(kind, title, message);
+            window.OkButton.Content = "Yes";
+            if (window.CancelButton is { } cancel)
+                cancel.Content = "No";
+            return window;
+        }
+
+        protected override string DefaultTitle(MessageKind kind) => kind == MessageKind.Question ? "Are you sure?" : base.DefaultTitle(kind);
     }
 
     // Runs the posted jobs until the window is open (bounded).
@@ -134,5 +155,47 @@ public class DialogServiceTests
         Click(window.OkButton);
 
         await shown;
+    });
+
+    [Fact]
+    public Task Should_ShowTheApplicationsWindow_WhenTheServiceCreatesItsOwn() => HeadlessUi.RunAsync(async () =>
+    {
+        var service = new YesNoDialogs();
+        var opening = Watch(service);
+
+        var answer = service.ConfirmAsync("Go?");
+        var window = WaitOpen(opening);
+        (window.OkButton.Content, window.CancelButton?.Content).Should().Be(("Yes", "No"));
+        Click(window.OkButton);
+
+        (await answer).Should().BeTrue();
+    });
+
+    [Fact]
+    public Task Should_ShowTheApplicationsTitle_WhenTheCallerGivesNone() => HeadlessUi.RunAsync(async () =>
+    {
+        var service = new YesNoDialogs();
+        var opening = Watch(service);
+
+        var answer = service.ShowAsync(MessageKind.Question, "Go?");
+        var window = WaitOpen(opening);
+        window.Title.Should().Be("Are you sure?");
+        window.Close();
+
+        await answer;
+    });
+
+    [Fact]
+    public Task Should_KeepTheCallersTitle_WhenTheServiceHasItsOwnDefaults() => HeadlessUi.RunAsync(async () =>
+    {
+        var service = new YesNoDialogs();
+        var opening = Watch(service);
+
+        var answer = service.ShowAsync(MessageKind.Question, "Go?", "Delete the drawing");
+        var window = WaitOpen(opening);
+        window.Title.Should().Be("Delete the drawing");
+        window.Close();
+
+        await answer;
     });
 }

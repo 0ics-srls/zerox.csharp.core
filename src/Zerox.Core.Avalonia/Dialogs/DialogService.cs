@@ -3,7 +3,9 @@ using Avalonia.Threading;
 
 namespace Zerox.Core.Avalonia.Dialogs;
 
-// Message windows on the UI thread: modal on the owner when there is one, plain otherwise.
+/// <summary>Message windows on the UI thread: modal on the owner when there is one, plain otherwise. An application with
+/// words or a look of its own derives it and overrides the window or the titles; the owner, the modality and the thread
+/// stay as they are.</summary>
 public class DialogService(Func<Window?>? owner = null) : IDialogService
 {
     // Raised on the UI thread once the window is shown.
@@ -17,7 +19,7 @@ public class DialogService(Func<Window?>? owner = null) : IDialogService
 
     private async Task<bool> ShowOnUiAsync(MessageKind kind, string message, string title)
     {
-        var window = new MessageWindow(kind, title, message);
+        var window = CreateWindow(kind, title, message);
         var parent = owner?.Invoke();
         Task shown;
         if (parent is not null)
@@ -34,7 +36,13 @@ public class DialogService(Func<Window?>? owner = null) : IDialogService
         return await window.Result.ConfigureAwait(true);
     }
 
-    private static string DefaultTitle(MessageKind kind) => kind switch
+    /// <summary>The window of a message, called on the UI thread and shown by the service: a derived service changes the
+    /// one of the base (its buttons are <see cref="MessageWindow.OkButton"/> and <see cref="MessageWindow.CancelButton"/>)
+    /// or gives a class of its own.</summary>
+    protected virtual MessageWindow CreateWindow(MessageKind kind, string title, string message) => new(kind, title, message);
+
+    /// <summary>The title of a message whose caller gives none.</summary>
+    protected virtual string DefaultTitle(MessageKind kind) => kind switch
     {
         MessageKind.Notice => "Notice",
         MessageKind.Warning => "Warning",

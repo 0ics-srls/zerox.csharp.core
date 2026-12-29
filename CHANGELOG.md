@@ -17,6 +17,8 @@ every assembly carries the version `2.0.<n>` of `version.build`.
 - Zerox.Ef: `ResultController.Answer` is virtual: a controller gives an outcome another status.
 - Zerox.Ef: `ProblemResponses` and `LoadResults`, the parts of the OpenAPI document that describe the errors and the loads,
   are public: an application derives them for its own codes, answers and loads.
+- Zerox.Core.Avalonia: a service derived from `DialogService` gives its own window (`CreateWindow`, `MessageWindow` is
+  public) and its own titles (`DefaultTitle`).
 
 ### Fixed
 - `DetachedWork` refuses a null `IDetachedFailures` when it is built; before, the first work that failed stopped the process.

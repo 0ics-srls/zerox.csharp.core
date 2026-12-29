@@ -9,4 +9,4 @@
 ✓04-service-override-points::EntityService<T>.EditableFields (fields an update writes) + OutcomeOf<TResult>(Exception) (exception→status),both protected virtual;fast run 872✓
 ✓05-own-http-answers::ErrorHandlingMiddleware asks the application's IExceptionHandlers first (¬after the response started;a broken one logged→library's answer);ResultController.Answer virtual;fast run 880✓
 ✓06-own-openapi::ProblemResponses{ProblemSchema,CodeType,EveryAnswer} + LoadResults{EntityOf} public,own files;Sample.json unchanged;fast run 883✓
-?07-own-message-window
+✓07-own-message-window::DialogService.CreateWindow+DefaultTitle protected virtual,MessageWindow public;fast run 886✓

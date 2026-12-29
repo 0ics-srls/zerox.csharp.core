@@ -10,7 +10,7 @@
 @base::main=v2.0.0 (released 2026-12-29,origin+GitHub release)
 
 [NEXT]
-⚡/dev:j-cvm-exec-plan{run-2612292115}→block by block,see progress.md;then /dev:j-close
+✓7/7 blocks executed{run-2612292115}→user runs /dev:j-close (@gate-final:PostgreSQL included)
 !decided (©User 2026-12-29)::`sealed` leaves the code,¬new rule,¬gate change;virtual only where the plan names it (143 by pattern=reverted the same day);SearchSource() narrows the search only,¬by id
 
 [OPEN]

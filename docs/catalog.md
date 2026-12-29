@@ -88,7 +88,7 @@ Paths are relative to `src/`.
 | An async command: one run at a time, cancellable, timeout, progress on the UI thread, requery raised by the UI thread's rule (`UiThread.Run`) | `AsyncCommand<T>`, `AsyncCommand.Create`, `AsyncCommand.WithProgress` | `Zerox.Core.Avalonia/Commands/AsyncCommand.cs` |
 | What menus and toolbars see of a command | `ICommandWithInfo` | `Zerox.Core.Avalonia/Commands/ICommandWithInfo.cs` |
 | A task the bindings can follow (running, failed, done) | `ObservableTask` | `Zerox.Core.Avalonia/Commands/ObservableTask.cs` |
-| Notice, warning, error, question boxes | `IDialogService`, `DialogService`, `DialogServiceExtensions` (`NotifyAsync`, `ConfirmAsync`, `ShowErrorAsync`), `MessageKind` | `Zerox.Core.Avalonia/Dialogs/` |
+| Notice, warning, error, question boxes; with your own words or look: derive `DialogService`, override `CreateWindow` or `DefaultTitle` | `IDialogService`, `DialogService`, `MessageWindow`, `DialogServiceExtensions` (`NotifyAsync`, `ConfirmAsync`, `ShowErrorAsync`), `MessageKind` | `Zerox.Core.Avalonia/Dialogs/` |
 
 ## Zerox.Dnf
 
