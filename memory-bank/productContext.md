@@ -4,7 +4,7 @@
 
 [VISION]
 @zerox.csharp.core::reusable C# core of 0ics/Ladislav Sopko,rebuilt clean from the old Zerox.Wpf.Core + Zerox.Dnf (source copy at assetforge/tmp/zerox deleted 2026-10-26;old code retrieved by the user on request,see techContext [NOT PORTED])
-@consumers::assetforge first (submodule externals/zerox.csharp.core,project references);any later C# project
+@consumers::assetforge,CcV3,carta-modelli,wom (©User 2026-12-29),each by submodule externals/zerox.csharp.core + project references;any later C# project
 
 [PROBLEMS SOLVED]
 !old Zerox::tied to WPF,Windows,Autofac service locator,Newtonsoft,P80 machine domain;deep inheritance;swallowed exceptions → reuse impossible
@@ -15,4 +15,4 @@
 !user rules::questions only via AskUserQuestion;commit only when asked or by the plan;push to origin (GitHub 0ics-srls) so no work lives in one copy only;never delete branches;KISS,DRY,SOLID as heuristics (signal = real or very likely change);no exception hidden (P9)
 
 [SUCCESS]
-✓criteria::every kept capability ported with its tests green on xunit v3;zero warnings;assetforge consumes it as submodule
+✓criteria::every kept capability ported with its tests green on xunit v3;zero warnings;consumed as submodule (confirmed ©User 2026-12-29)

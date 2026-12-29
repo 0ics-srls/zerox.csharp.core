@@ -10,6 +10,9 @@
 @location::origin = github.com/0ics-srls/zerox.csharp.core (private,2026-10-27);working copies = assetforge submodule externals/zerox.csharp.core + ~/dev/zerox.csharp.core,both clones of origin;commits made in a working copy are pushed to origin at once (never left only in one copy)
 @ai-agent::the set is the Claude Code plugin dev@ai-agent (/dev:* commands),no submodule since 2026-12-29;MCP lsai + cvm (.mcp.json)
 
+@packages::Core:FastDeepCloner 1.3.6,ObjectsComparer 1.4.1;Ef:EF Core Relational 10.0.13,DevExtreme.AspNet.Data 5.1.0,Microsoft.AspNetCore.OpenApi 10.0.13;tests:Sqlite 10.0.13,Npgsql 10.0.3,TestHost,TimeProvider.Testing,Scalar
+@release::tag v<major>.<minor>.<patch> on main + CHANGELOG.md;last v1.0.0 (2026-11-27);version.build = 0
+
 [CATALOG]
 @docs/catalog.md::what the library offers by need (type + file),entry point for LSAI lookups
 !rule::public surface changed → catalog updated in same commit
@@ -20,8 +23,17 @@
 ✗Zerox.Wpf.Danger::never ported (10 files:MbfWrapper photo blobs,SimulatedShootSynthesizer,MyColors,MetaTypeEnum,IElaboration,IImageWrapper,IByteBuffer/DataWithSize,NetWorkAround Windows hooks = product/Windows code;LittleEndianNumbers → BinaryPrimitives)
 ✗dropped by decision::ActionsContext,Auth* commands,P80 machine code,Mongo persistor
 
+[GOTCHAS]
+!postgres-port::tools/test-postgres.sh default 55432 lies in the Windows dynamic range→"connection refused";ZEROX_EF_POSTGRES_PORT=53714
+!devextreme::Take bounds the GROUPS,null/"" first in key order→exclude empties in the filter,¬after the take;client filters arrive as JsonElements→LoadConversion.BoundFilter,the one binding road
+!lsai::index keeps deleted files until reopened→prove absence with ls+git;empty result while indexing ¬= zero matches
+!openapi::Sample.json is rewritten by OpenApiDocumentTests→read its diff
+!analyzers::async tests:DisposeAsync ¬Dispose (CA1849),no ConfigureAwait (xUnit1030);a lambda over a disposable awaits inside (CA2025)
+!msbuild::'--' in an XML comment of a .props breaks restore silently (MSB4024)
+
 [COMMANDS]
 @build::dotnet build zerox.csharp.core.slnx
 @fast-tests::dotnet test --solution zerox.csharp.core.slnx -- --filter-not-trait "Category=Integration"
 @all-tests::dotnet test --solution zerox.csharp.core.slnx
 @verify::tools/verify.sh ([k/3] build,tests,ast-grep)
+@postgres::tools/test-postgres.sh (Docker);part of @gate-final in j-settings.md
