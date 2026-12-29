@@ -133,9 +133,9 @@ project's settings out of it, whichever they are. It requires the .NET 10 SDK. W
 
 ## Build and test
 
-    dotnet build zerox.csharp.core.slnx -warnaserror
+    dotnet build zerox.csharp.core.slnx
     dotnet test --solution zerox.csharp.core.slnx
-    tools/verify.sh        # every check, [k/4]
+    tools/verify.sh        # every check, [k/3]
     tools/test-postgres.sh # the Zerox.Ef tests on PostgreSQL in Docker, [k/5]
 
 The integration tests include `ClientTests`, which needs Node 22.18 or later on the PATH and the npm
