@@ -33,3 +33,4 @@
 ✓gate-final:build 0/0,ast-grep✓,shellcheck✓,892✓+28 skip,PostgreSQL 83/184/131 (4 SQLite-only skipped),0 failed;merged in main{36df8a6}
 ?AddZeroxDb::its interceptor runs after the application's→one of the application runs also on a save swallowed by a unit of work;¬in the plan
 ✓release v3.0.0:18-fixing-sealed-and-bugs
+✓chore/client-vulnerabilities:npm development packages of the sample client updated (ba9e969 recovered),npm audit 0;after v3.0.0,¬in the tag
